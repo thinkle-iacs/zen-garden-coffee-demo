@@ -1,8 +1,16 @@
+/* Acknowledgments/Sources — teacher demo, 2026-11-29:
+ * Tom supplied the initial horizontal layout, launch-hand.png and plane.png.
+ * OpenAI Codex: requested hand/thumb/plane/wing layering, release choreography,
+ * viewport sizing and section-anchored flowers/fan. OpenAI image generation:
+ * back-hand edit, flowers and fan frame; Codex SVG rotor. Code is fenced below.
+ * Exact image prompts/provenance: assets/flight/ARTWORK.md.
+ * Codex checks and tuning guide: FLIGHT-NOTES.md. Instructor review pending.
+ */
 @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap');
 
 body {
   white-space: nowrap;
-  font-family: Syne;
+  font-family: Syne, sans-serif;
   font-size: 24px;
   background:
     linear-gradient(to bottom,
@@ -77,12 +85,6 @@ h4 {
   margin-right: 0.5em;
 }
 
-h1::after {
-  content: "(scroll right)";
-  display: inline-block;
-  margin-left: 8em;
-  font-size: 23px;
-}
 
 ul {
   display: flex;
@@ -116,84 +118,244 @@ p:last-child::after {
   content: "";
 }
 
-/* Now for our animations... */
+/* AI-generated code starts here — OpenAI Codex, 2026-11-29.
+ * Instructor request: layer the hand, thumb, plane and wing for a believable
+ * scroll-timed grip/release; add matching scenes anchored to existing elements.
+ * Acknowledgments/Sources:
+ * - Existing launch-hand.png and plane.png supplied by Tom; originals preserved.
+ * - OpenAI image generation: back-hand (thumb removed), meadow, fan frame.
+ *   Exact prompts and asset notes: assets/flight/ARTWORK.md.
+ * - Codex: SVG rotor, CSS layer registration and scroll choreography.
+ * - CSS references: https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline
+ *   https://developer.mozilla.org/en-US/docs/Web/CSS/animation-range
+ * Instructor review is pending. Browser checks are recorded in FLIGHT-NOTES.md.
+ */
 
-h1::after {
-  content: "";
-  display: block;
-  position: absolute;
+/* Registered properties interpolate as lengths/angles, and are inherited by
+   all four layers. One set of launch coordinates prevents the grip drifting. */
+@property --throw-x { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --throw-y { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --throw-angle { syntax: '<angle>'; inherits: true; initial-value: -32deg; }
+@property --hand-exit { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --thumb-open { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+@property --flight-x { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --flight-y { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --flight-angle { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+@property --wing-open { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
 
-  width: clamp(180px, 35vh, 360px);
-  aspect-ratio: 35 / 15;
-
-  left: 0;
-  bottom: 44vh;
-
-  background: url("./launch-hand.png") bottom left / contain no-repeat;
-
-  transform-origin: bottom left;
-  transform: translateX(-52%) rotate(-45deg);
-  animation: hand-travel linear both;
-  animation-timeline: scroll(root x);
-  animation-range: 0px 600px;
-
+body {
+  --hand-size: clamp(280px, 48vh, 520px);
+  --launch-left: clamp(-130px, -9vw, -28px);
+  --launch-top: clamp(180px, 42vh, 420px);
+  /* Reserve room for the whole plane AND its later viewport-relative drift. */
+  --throw-distance: clamp(0px,
+    calc(83vw - var(--launch-left) - var(--hand-size) * 1.6 - 30px), 180px);
+  --flight-rise: clamp(0px,
+    calc(var(--launch-top) - var(--hand-size) * .45 - 70px), 16vh);
+  --fan-size: clamp(200px, 38vh, 360px);
+  --flower-size: min(760px, 92vw);
 }
 
-@keyframes hand-travel {
-  0% {
-    transform: translateX(-52%) rotate(-45deg);
-  }
+/* Back hand and foreground thumb use the same full 2:1 image canvas. */
+h1::before,
+h1::after,
+h2::before,
+h2::after {
+  content: '';
+  display: block;
+  position: fixed;
+  margin: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
 
-  /* Pull back before throwing */
-  30% {
-    transform: translateX(calc(-52% + 110px)) rotate(-60deg);
-  }
-
-  100% {
-    transform: translateX(calc(-60% + 600px)) rotate(0deg);
-  }
+h1::before,
+h1::after {
+  left: var(--launch-left);
+  top: var(--launch-top);
+  width: var(--hand-size);
+  aspect-ratio: 2 / 1;
+  /* Pinch point in original hand coordinates. */
+  transform-origin: 89% 20%;
+  transform: translate(calc(var(--throw-x) + var(--hand-exit)), var(--throw-y))
+    rotate(var(--throw-angle));
 }
 
 h1::before {
-  content: "";
-  display: block;
+  z-index: 10;
+  background-image: url('assets/flight/back-hand.png');
+}
+
+h1::after {
+  z-index: 12;
+  background-image: url('launch-hand.png');
+  /* Trace just the foreground thumb; transparency preserves its outer edge. */
+  clip-path: polygon(61% 57%, 65% 42%, 70% 31%, 74% 26%, 80% 22%,
+    86% 19%, 90% 17%, 93% 19%, 95% 23%, 94% 27%, 91% 31%,
+    86% 35%, 80% 40%, 75% 45%, 71% 50%, 66% 55%);
+  /* Feather the cut at the thumb base into the reconstructed palm. */
+  mask-image: linear-gradient(50deg, transparent 52%, #000 70%);
+  /* Articulate around the thumb's base, after the shared launch rotation. */
+  transform: translate(calc(var(--throw-x) + var(--hand-exit)), var(--throw-y))
+    rotate(var(--throw-angle))
+    translate(calc(var(--hand-size) * -.22), calc(var(--hand-size) * .13))
+    rotate(var(--thumb-open))
+    translate(calc(var(--hand-size) * .22), calc(var(--hand-size) * -.13));
+}
+
+/* One original plane, split into two complementary image masks. Both move
+   around the SAME pinch point as the hand, until the release at 600px. */
+h2::before,
+h2::after {
+  left: calc(var(--launch-left) + var(--hand-size) * .76);
+  top: calc(var(--launch-top) - var(--hand-size) * .055);
+  width: calc(var(--hand-size) * .78);
+  aspect-ratio: 3 / 1;
+  background-image: url('plane.png');
+  transform-origin: 16.6667% 59.6154%;
+  transform: translate(calc(var(--throw-x) + var(--flight-x)),
+      calc(var(--throw-y) + var(--flight-y)))
+    rotate(calc(var(--throw-angle) + var(--flight-angle)));
+}
+
+h2::before {
+  z-index: 11;
+  /* Far wing plus keel; near wing's polygon is supplied by ::after. */
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 88%,
+    7.2% 88%, 94.5% 57%, 14.8% 54.5%, 7.2% 88%, 0 88%);
+}
+
+h2::after {
+  z-index: 13;
+  clip-path: polygon(7.1% 88.5%, 14.7% 54.3%, 94.8% 56.8%);
+  /* A small perspective flex at release, not a flapping bird wing. */
+  transform: translate(calc(var(--throw-x) + var(--flight-x)),
+      calc(var(--throw-y) + var(--flight-y)))
+    rotate(calc(var(--throw-angle) + var(--flight-angle)))
+    perspective(900px) rotateX(var(--wing-open));
+}
+
+/* Scene roots stay attached to the actual section headings. Moving text or
+   changing a font moves its scene too; no page-wide pixel offsets needed. */
+#zen-preamble h3,
+#zen-explanation h3,
+#zen-requirements h3 {
+  position: relative;
+}
+
+#zen-preamble h3::before,
+#zen-requirements h3::before {
+  content: '';
   position: absolute;
-  left: 240px;
-  bottom: 53vh;
-  width: clamp(180px, 35vh, 360px);
-  aspect-ratio: 35 / 15;
-  background-image: url("./plane.png");
-  background-repeat: no-repeat;
-  background-size: 74% auto;
-  background-position: right top;
-  transform-origin: bottom left;
-  transform: translateX(-52%) rotate(-45deg);
+  top: calc(100dvh - var(--flower-size) / 3 - 70px);
+  left: 0;
+  width: var(--flower-size);
+  aspect-ratio: 3 / 1;
+  background: url('assets/flight/flowers.png') center / contain no-repeat;
+  transform-origin: 50% 95%;
   pointer-events: none;
-  animation: hand-travel linear both,
-    airplane-flight linear both;
-  animation-timeline: scroll(root x),
-    scroll(root x);
-  animation-range: 0px 600px,
-    600px 100%;
 }
 
-@keyframes airplane-flight {
-  from {
-    translate: 0 0;
-  }
+#zen-explanation h3::before,
+#zen-explanation h3::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
 
-  25% {
-    translate:
-      calc((31900px - 100vw - 600px) * .25) -12vh;
-  }
+#zen-explanation h3::before {
+  left: 0;
+  top: max(140px, calc(100dvh - var(--fan-size) - 70px));
+  width: var(--fan-size);
+  aspect-ratio: 1;
+  background: url('assets/flight/fan-frame.png') center / contain no-repeat;
+}
 
-  60% {
-    translate:
-      calc((31900px - 100vw - 600px) * .60) 5vh;
-  }
+#zen-explanation h3::after {
+  /* Opening measured from the frame image: center (49.5%, 32.7%). */
+  left: calc(var(--fan-size) * .245);
+  top: calc(max(140px, 100dvh - var(--fan-size) - 70px) + var(--fan-size) * .077);
+  width: calc(var(--fan-size) * .5);
+  aspect-ratio: 1;
+  background: url('assets/flight/fan-rotor.svg') center / contain no-repeat;
+}
 
-  to {
-    translate:
-      calc(31900px - 100vw - 600px) 15vh;
+/* Only attach animations when the browser can drive them from scroll. */
+@supports (animation-timeline: scroll(root x)) {
+  @media (prefers-reduced-motion: no-preference) {
+    body {
+      animation: launch linear both, open-grip linear both, leave-hand linear both,
+        flight linear both, flex-wing linear both;
+      animation-timeline: scroll(root x);
+      animation-range: 0px 600px, 430px 600px, 600px 1400px,
+        600px 100%, 530px 1100px;
+    }
+
+    @keyframes launch {
+      0% { --throw-x: 0px; --throw-y: 0px; --throw-angle: -32deg; }
+      28% { --throw-x: -42px; --throw-y: 20px; --throw-angle: -44deg; }
+      100% { --throw-x: var(--throw-distance); --throw-y: -24px; --throw-angle: -8deg; }
+    }
+    @keyframes open-grip { to { --thumb-open: 22deg; } }
+    @keyframes leave-hand { to { --hand-exit: -1100px; } }
+    @keyframes flight {
+      0% { --flight-x: 0px; --flight-y: 0px; --flight-angle: 0deg; }
+      18% { --flight-x: 12vw; --flight-y: calc(var(--flight-rise) * -.75); --flight-angle: 12deg; }
+      38% { --flight-x: 5vw; --flight-y: 4vh; --flight-angle: -2deg; }
+      58% { --flight-x: 15vw; --flight-y: calc(var(--flight-rise) * -1); --flight-angle: -9deg; }
+      78% { --flight-x: 8vw; --flight-y: -3vh; --flight-angle: 15deg; }
+      100% { --flight-x: 17vw; --flight-y: 12vh; --flight-angle: 8deg; }
+    }
+    @keyframes flex-wing {
+      0% { --wing-open: 0deg; }
+      35% { --wing-open: -18deg; }
+      70% { --wing-open: 9deg; }
+      100% { --wing-open: 0deg; }
+    }
+
+    #zen-preamble h3::before,
+    #zen-requirements h3::before {
+      animation: meadow-breeze linear both;
+      animation-timeline: view(x);
+    }
+    @keyframes meadow-breeze {
+      0%, 100% { rotate: -2deg; }
+      40% { rotate: 2deg; }
+      65% { rotate: -1deg; }
+    }
+
+    #zen-explanation h3::after {
+      animation: rotor-turn linear both;
+      animation-timeline: view(x);
+    }
+    @keyframes rotor-turn { to { rotate: 2160deg; } }
   }
 }
+
+/* A brief instruction stays on the launch scene, without replacing any text. */
+header::after {
+  content: 'Scroll right to launch →';
+  position: absolute;
+  left: 28px;
+  top: 82px;
+  font: 16px Syne, sans-serif;
+  letter-spacing: .08em;
+  color: #555;
+}
+
+/* The original one-line text track remains intact. Links always sit above art. */
+a { position: relative; z-index: 20; }
+a:focus-visible { outline: 3px solid #9b5434; outline-offset: 5px; }
+
+/* Compact windows: shrink the assembly together, never move it by negative vh.
+   Reduced motion / unsupported timelines retain a static launch illustration. */
+@media (max-width: 650px) {
+  body {
+    --hand-size: clamp(180px, 35vw, 240px);
+    --launch-left: -34px;
+    --launch-top: clamp(130px, 38vh, 300px);
+  }
+  h1, h2, h3, h4 { margin-left: 1em; }
+}
+/* AI-generated code ends here */

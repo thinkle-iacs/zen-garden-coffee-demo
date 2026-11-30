@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Codex, 2026-11-29: native SVG rotor to match the generated fan frame. -->
+  <defs>
+    <radialGradient id="paint"><stop stop-color="#d8ddc4"/><stop offset="1" stop-color="#a6b18d"/></radialGradient>
+    <filter id="paper" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" seed="8" result="grain"/>
+      <feComposite in="grain" in2="SourceGraphic" operator="in" result="clipped"/>
+      <feBlend in="SourceGraphic" in2="clipped" mode="soft-light"/>
+    </filter>
+    <path id="blade" d="M97 98 C72 79 58 44 75 20 C88 3 123 10 134 28 C147 49 121 75 105 101 Z"/>
+  </defs>
+  <g fill="url(#paint)" stroke="#67634e" stroke-width="2" stroke-linejoin="round" filter="url(#paper)">
+    <use href="#blade"/>
+    <use href="#blade" transform="rotate(120 100 100)"/>
+    <use href="#blade" transform="rotate(240 100 100)"/>
+    <circle cx="100" cy="100" r="15" fill="#eee3c5"/>
+    <circle cx="100" cy="100" r="5" fill="#b4b99a" stroke-width="1"/>
+  </g>
+</svg>
