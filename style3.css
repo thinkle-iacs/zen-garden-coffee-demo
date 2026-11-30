@@ -1,42 +1,199 @@
-header {
-  height: 100vh;
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap');
+
+body {
+  white-space: nowrap;
+  font-family: Syne;
+  font-size: 24px;
+  background:
+    linear-gradient(to bottom,
+      white 0px,
+      white 100px,
+      transparent 500px),
+    linear-gradient(to right, white, black);
+
+  background-size: 34900px 100%;
+  background-repeat: no-repeat;
+  width: 31900px;
+  min-height: 100dvh;
+  overflow-y: hidden;
+}
+
+.page-wrapper {
+  width: max-content;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 800;
+  letter-spacing: .3em;
+}
+
+.iacs,
+abbr {
+  letter-spacing: 1em;
+}
+
+abbr {
+  text-decoration: none;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+
+}
+
+.page-wrapper,
+header,
+section,
+main,
+aside,
+section>div,
+main>div,
+aside .wrapper,
+aside .wrapper>div {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+  align-items: end;
 }
 
-/* Show aside as a frozen menu */
-aside {
-  position: fixed;
-  bottom: 8px;
-  right: 8px;
+nav {
+  display: contents;
 }
 
-aside::after {
-  content: "-";
+header {
+  display: flex;
+  align-items: end;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin-left: 3em;
+  margin-right: 0.5em;
+}
+
+h1::after {
+  content: "(scroll right)";
+  display: inline-block;
+  margin-left: 8em;
+  font-size: 23px;
+}
+
+ul {
+  display: flex;
+  flex-direction: row;
+  align-items: end;
+  list-style: none;
+}
+
+ul li::after {
+  /* diamond */
+  content: "♦";
+  margin-left: 0.5em;
+  margin-right: 0.5em;
+  display: inline-block;
+}
+
+ul li:last-child::after {
+  content: "";
+}
+
+
+p::after {
+  /* Paragraph symbol */
+  content: "¶";
+  margin-left: 0.5em;
+  margin-right: 0.5em;
+  display: inline-block;
+}
+
+p:last-child::after {
+  content: "";
+}
+
+/* Now for our animations... */
+
+h1::after {
+  content: "";
   display: block;
-  border-radius: 50%;
-  width: 32px;
-  height: 32px;
-  background: #00ff6e;
-  position: fixed;
-  right: 8px;
-  bottom: 8px;
+  position: absolute;
+
+  width: clamp(180px, 35vh, 360px);
+  aspect-ratio: 35 / 15;
+
+  left: 0;
+  bottom: 44vh;
+
+  background: url("./launch-hand.png") bottom left / contain no-repeat;
+
+  transform-origin: bottom left;
+  transform: translateX(-52%) rotate(-45deg);
+  animation: hand-travel linear both;
+  animation-timeline: scroll(root x);
+  animation-range: 0px 600px;
+
 }
 
-aside .wrapper {
-  transform: translateY(100%);
-  transition: transform 0.3s ease-in-out;
-  opacity: 0;
-  display: none;
+@keyframes hand-travel {
+  0% {
+    transform: translateX(-52%) rotate(-45deg);
+  }
+
+  /* Pull back before throwing */
+  30% {
+    transform: translateX(calc(-52% + 110px)) rotate(-60deg);
+  }
+
+  100% {
+    transform: translateX(calc(-60% + 600px)) rotate(0deg);
+  }
+}
+
+h1::before {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 240px;
+  bottom: 53vh;
+  width: clamp(180px, 35vh, 360px);
+  aspect-ratio: 35 / 15;
+  background-image: url("./plane.png");
+  background-repeat: no-repeat;
+  background-size: 74% auto;
+  background-position: right top;
+  transform-origin: bottom left;
+  transform: translateX(-52%) rotate(-45deg);
   pointer-events: none;
-  background-color: white;
+  animation: hand-travel linear both,
+    airplane-flight linear both;
+  animation-timeline: scroll(root x),
+    scroll(root x);
+  animation-range: 0px 600px,
+    600px 100%;
 }
 
-aside:hover .wrapper {
-  display: block;
-  transform: translateY(0);
-  pointer-events: auto;
-  opacity: 1;
+@keyframes airplane-flight {
+  from {
+    translate: 0 0;
+  }
+
+  25% {
+    translate:
+      calc((31900px - 100vw - 600px) * .25) -12vh;
+  }
+
+  60% {
+    translate:
+      calc((31900px - 100vw - 600px) * .60) 5vh;
+  }
+
+  to {
+    translate:
+      calc(31900px - 100vw - 600px) 15vh;
+  }
 }
