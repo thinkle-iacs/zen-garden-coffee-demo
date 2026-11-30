@@ -4,7 +4,8 @@
     <radialGradient id="paint"><stop stop-color="#d8ddc4"/><stop offset="1" stop-color="#a6b18d"/></radialGradient>
     <filter id="paper" x="-5%" y="-5%" width="110%" height="110%">
       <feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" seed="8" result="grain"/>
-      <feComposite in="grain" in2="SourceGraphic" operator="in" result="clipped"/>
+      <feColorMatrix in="grain" type="saturate" values="0" result="gray"/>
+      <feComposite in="gray" in2="SourceGraphic" operator="in" result="clipped"/>
       <feBlend in="SourceGraphic" in2="clipped" mode="soft-light"/>
     </filter>
     <path id="blade" d="M97 98 C72 79 58 44 75 20 C88 3 123 10 134 28 C147 49 121 75 105 101 Z"/>

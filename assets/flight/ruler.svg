@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 120">
+  <!-- Rules of the Garden: a penciled ruler, Codex 2026-11-30. -->
+  <defs><linearGradient id="wood" x2="0" y2="1"><stop stop-color="#ead6a6"/><stop offset="1" stop-color="#cfb782"/></linearGradient><pattern id="ticks" width="50" height="80" patternUnits="userSpaceOnUse"><path d="M0 0 V30 M10 0 V13 M20 0 V13 M30 0 V20 M40 0 V13" fill="none" stroke="#75664e" stroke-width="1.6"/></pattern><filter id="grain"><feTurbulence baseFrequency=".7" numOctaves="3" result="n"/><feColorMatrix in="n" type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in" result="c"/><feBlend in="SourceGraphic" in2="c" mode="soft-light"/></filter></defs>
+  <g transform="translate(16 18) rotate(2 310 40)" stroke="#75664e" stroke-linejoin="round" filter="url(#grain)">
+    <path d="M2 1 L614 0 Q621 0 621 8 L620 78 L0 80 Z" fill="url(#wood)" stroke-width="2"/>
+    <path d="M0 80 L620 78 L615 87 L4 89 Z" fill="#b49b6c" stroke-width="1.5"/>
+    <path d="M12 5 H608 V66 H12 Z" fill="url(#ticks)" stroke="none"/>
+    <g font-family="Georgia,serif" font-size="17" fill="#75664e" stroke="none"><text x="47" y="58">1</text><text x="97" y="58">2</text><text x="147" y="58">3</text><text x="197" y="58">4</text><text x="247" y="58">5</text><text x="297" y="58">6</text><text x="347" y="58">7</text><text x="397" y="58">8</text><text x="447" y="58">9</text><text x="493" y="58">10</text><text x="543" y="58">11</text><text x="593" y="58">12</text></g>
+    <circle cx="22" cy="59" r="5" fill="#e5e0cc" stroke-width="1"/>
+  </g>
+</svg>

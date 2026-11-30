@@ -26,3 +26,19 @@ The foreground thumb is clipped from the original hand **in CSS**. The near wing
 ### Rotor (generation failed; SVG used instead)
 
 > Use case: illustration-story. Asset: separate spinning rotor for the reference vintage fan. Reference is STYLE AND COLOR ONLY. Draw ONLY the detached three-bladed fan rotor, perfectly centered on square transparent canvas. Three rounded, swept propeller blades in muted sage green with cream circular center cap. Dark colored-pencil outlines, soft watercolor wash and subtle paper grain exactly matching the reference. Straight-on front view. Rotation axis exactly canvas center (50%,50%), tips all equally spaced from center, modest transparent margins, radial symmetry of three identical blades. No fan housing, no stem, no base, no grille, no shadow outside the rotor, no text, no background.
+
+## 2026-11-30 corrections and text-linked details
+
+Image generation remained at its usage limit. A request to clean the meadow was attempted with the prompt below and failed; no replacement PNG was produced and no API fallback was used.
+
+> Edit target: the supplied watercolor flower patch. Remove the faint white rectangular backdrop and pale haze entirely. Preserve flower shapes, colors, pencil lines and placement. True clean transparency, alpha zero everywhere outside plants and between stems. Keep delicate flowers and grass. Do not add anything or change framing. This PNG is composited over dark gray and black so no white rectangle or paper halo may remain.
+
+Instead, `alpha-clean.svg` is a non-destructive rendering filter used by the CSS. The original PNG has alpha values around 2–4/255 even in its white corners. The filter removes that faint canvas and remaps the retained plant opacity; it does not edit the PNG.
+
+Codex drew these native SVG additions using the established sage/cream/pencil palette and procedural paper grain:
+
+- `fan-side.svg`: replacement scene housing seen from the side, tilted up/right, with upward airflow strokes. The original generated `fan-frame.png` remains in the repo but is no longer displayed. The existing rotor is projected into the tilted front opening; rotation happens before projection.
+- `eraser.svg`: pink eraser and pencil scribbles, attached to “We must clear the mind of the past.”
+- `ruler.svg`: wooden ruler, attached to “Rules of the Garden.”
+
+These are code-authored illustrations, not generated bitmap replacements. `fan-rotor.svg` also gained grayscale grain to remove the colored-noise speckles.

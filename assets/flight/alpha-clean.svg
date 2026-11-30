@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Rendering correction: discard the generated PNG's low-alpha white canvas. -->
+  <filter id="clean" color-interpolation-filters="sRGB">
+    <feComponentTransfer><feFuncA type="linear" slope="1.08" intercept="-.05"/></feComponentTransfer>
+  </filter>
+</svg>
