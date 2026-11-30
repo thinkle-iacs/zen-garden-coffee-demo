@@ -59,9 +59,13 @@ The six pencils in `pencil-cup.svg` now lean outward into the left/right inner r
 
 Original vector illustrations authored by Codex to extend the editable SVG set, using the same muted color, pencil contour and paper-grain treatment. Each scene appears once:
 
-- `sketchbook.svg`: one open sketchbook spread with three original layout studies (sidebar, card grid, editorial composition), under the three-design requirement.
+- `sketchbook.svg`: one open sketchbook spread with three original layout studies (sidebar, card grid, and this horizontal airplane scene), under the three-design requirement.
 - `organizer.svg`: a shallow two-by-three cell tray with small desk supplies, under the `<table>` reference.
 - `framed-designs.svg`: one four-frame gallery of original miniature homages to Van Gogh's starry/cypress night, Warhol's soup-can/pop repetition, Duchamp's angular descending figure/staircase and Rothko's color fields. These are newly drawn vector interpretations, not embedded reproductions or downloaded artwork files.
 - `zen-fan-stones.svg`: a folded paper fan and a small pebble arrangement, beneath the enlightenment sentence.
 
 These assets use native vector code; no image-generation tool or API was used for this set.
+
+### Sketchbook study 03 update
+
+At Tom's request, the third study now depicts this design: a horizontal Zen Garden heading, cream paper airplane, dashed flight path, pencil cup and small fan. Codex edited the existing native SVG; the other two studies remain distinct.

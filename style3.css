@@ -814,15 +814,62 @@ h1::after {
   font-size: 23px;
 }
 
-/* The original one-line text track remains intact. Links always sit above art. */
+/* AI assistance — Codex, 2026-11-30. Instructor request: bold colored links,
+   a left-to-right hover underline, and quieter author credits than design names.
+   Background-size draws the pencil line without changing layout or text. */
 a {
   position: relative;
   z-index: 20;
+  color: #426457;
+  font-weight: 700;
+  text-decoration: none;
+  padding-bottom: .1em;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: left bottom;
+  background-repeat: no-repeat;
+  background-size: 0% 2px;
+  transition: background-size 180ms ease-out, color 180ms ease-out;
+}
+
+a:hover,
+a:focus-visible {
+  color: #8a5137;
+  background-size: 100% 2px;
 }
 
 a:focus-visible {
-  outline: 3px solid #9b5434;
+  outline: 2px solid #9b7657;
   outline-offset: 5px;
+  border-radius: 1px;
+}
+
+/* The plain “by” text and author link share a smaller, quieter credit style. */
+#design-selection li {
+  color: #756f62;
+  font-size: .85em;
+}
+
+#design-selection a.design-name {
+  font-size: calc(1em / .85);
+  font-weight: 800;
+}
+
+#design-selection a:not(.design-name) {
+  color: #756f62;
+  font-weight: 500;
+}
+
+#design-selection a:not(.design-name):is(:hover, :focus-visible) {
+  color: #8a5137;
+}
+
+/* Touch users get a resting pencil line; reduced motion draws it instantly. */
+@media (hover: none) {
+  a { background-size: 100% 1px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a { transition: none; }
 }
 
 /* Compact windows: shrink the assembly together, never move it by negative vh.

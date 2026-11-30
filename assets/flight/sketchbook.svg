@@ -15,7 +15,23 @@
       <text x="3" y="-9" font-family="Georgia,serif" font-size="13" fill="#8b7a60" stroke="none">02</text>
     </g>
     <g transform="matrix(1 -.01 .12 .75 329 38)" stroke-width="1.1">
-      <rect width="194" height="100" fill="#f5edda"/><path d="M8 12 H185 M8 19 H181" stroke="#a5977e"/><circle cx="60" cy="59" r="28" fill="#b3b7c1"/><path d="M102 37 H183 M102 47 H175 M102 58 H181 M102 69 H169 M102 80 H180" stroke="#a5977e"/>
+      <!-- Study 03 is this horizontal airplane design, by request. -->
+      <rect width="194" height="100" fill="#f5edda"/>
+      <text x="8" y="13" font-family="Georgia,serif" font-size="9" letter-spacing="1.5" fill="#7b725e" stroke="none">ZEN GARDEN →</text>
+      <path d="M8 20 H185 M8 90 H185" stroke="#b9ae94" stroke-width=".7"/>
+      <path d="M11 64 Q38 42 68 61 T124 59 Q150 45 176 57" fill="none" stroke="#a7ac98" stroke-width="1" stroke-dasharray="3 3"/>
+      <g stroke="#857760" stroke-width="1" stroke-linejoin="round">
+        <path d="M68 28 L54 39 L167 47 Z" fill="#eee1bf"/>
+        <path d="M60 40 L67 51 L167 47 Z" fill="#c6b89b"/>
+        <path d="M64 64 L73 47 L167 47 Z" fill="#f6ebd2"/>
+        <path d="M78 62 L84 67 L167 47 Z" fill="#d3c3a3"/>
+      </g>
+      <g stroke="#8a8b73" stroke-width="1" fill="#b1bea6">
+        <path d="M15 73 H33 L31 89 H17 Z"/>
+        <path d="M18 73 L13 59 M23 73 L23 55 M28 73 L34 60" fill="none"/>
+        <circle cx="133" cy="76" r="9" fill="#dadcc3"/>
+        <path d="M133 85 V90 M127 91 H139 M133 76 L128 71 M133 76 L139 75 M133 76 L132 82" fill="none"/>
+      </g>
       <text x="3" y="-9" font-family="Georgia,serif" font-size="13" fill="#8b7a60" stroke="none">03</text>
     </g>
   </g>
