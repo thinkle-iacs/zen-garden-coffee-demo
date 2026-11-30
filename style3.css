@@ -9,6 +9,8 @@
  * Honors award and a reference-book stack. Native SVG props by Codex.
  * Further 2026-11-30 feedback: delayed fan lift, long gentle glide, explicit
  * desk height, rim-supported pencils, and one instance of every scene prop.
+ * Further request: Archives-local parked sprite and four unique text-linked
+ * SVG scenes (sketchbook, organizer, framed art, folding fan/pebbles).
  * Exact image prompts/provenance: assets/flight/ARTWORK.md.
  * Codex checks and tuning guide: FLIGHT-NOTES.md. Instructor review pending.
  */
@@ -281,9 +283,7 @@ body {
   --trophy-ceiling-y: calc(100dvh - var(--award-height) - var(--trophy-clearance) - var(--launch-top) - var(--hand-size) * .205 - 11px);
   --trophy-bound-y: calc(var(--landing-y) + (var(--trophy-ceiling-y) - var(--landing-y)) * var(--trophy-guard) * (1 - var(--honors-passed)));
   --flight-y: min(var(--landing-y), var(--trophy-bound-y), calc((var(--approach-y) * var(--approach) - var(--gust-height) * var(--gust)) * (1 - var(--land)) + var(--landing-y) * var(--land)));
-  --plane-position: fixed;
-  --park-position: fixed;
-  --park-amount: 0;
+  --park-amount: 1;
   --book-gap: 32px;
   --skid-distance: clamp(70px, 12vw, 160px);
   --cruise-x: 12vw;
@@ -340,21 +340,18 @@ header::before {
    around the SAME pinch point as the hand, until the release at 600px. */
 #zen-resources::before,
 #zen-resources::after {
-  position: var(--plane-position);
+  position: fixed;
+  opacity: calc(1 - var(--park));
   left: calc(var(--launch-left) + var(--hand-size) * .76);
-  /* The Books anchor is earlier in the DOM than these Resources hooks.
-     At touchdown, switch to a page-relative quadratic skid; at rest, anchor()
-     keeps the plane beside the books while the viewport scrolls past it. */
-  left: calc((var(--launch-left) + var(--hand-size) * .76) * (1 - var(--park)) + (anchor(--book-stop left, 100vw) - var(--hand-size) * .78 - var(--book-gap) - var(--skid-distance) * (1 - var(--skid)) * (1 - var(--skid))) * var(--park));
-  /* Pin the landed sprite directly to the desk; do not carry the flight's
-     inherited vertical transform into its absolute-positioned resting pose. */
-  top: calc((var(--launch-top) - var(--hand-size) * .055) * (1 - var(--park)) + var(--rest-top) * var(--park));
+  /* Flying layers never change positioning mode. At touchdown their painted
+     copy hands off to the Archives-local sprite, avoiding anchor re-layout. */
+  top: calc(var(--launch-top) - var(--hand-size) * .055);
   width: calc(var(--hand-size) * .78);
   aspect-ratio: 3 / 1;
   background-image: url('plane.png');
   transform-origin: 16.6667% 59.6154%;
-  transform: translate(calc((var(--throw-x) + var(--flight-x)) * (1 - var(--park))),
-      calc((var(--throw-y) + var(--flight-y)) * (1 - var(--park)))) rotate(calc(var(--throw-angle) + var(--flight-angle) + var(--gust-bank) * (1 - var(--land))));
+  transform: translate(calc(var(--throw-x) + var(--flight-x)),
+      calc(var(--throw-y) + var(--flight-y))) rotate(calc(var(--throw-angle) + var(--flight-angle) + var(--gust-bank) * (1 - var(--land))));
 }
 
 #zen-resources::before {
@@ -368,8 +365,8 @@ header::before {
   z-index: 13;
   clip-path: polygon(7.1% 88.5%, 14.7% 54.3%, 94.8% 56.8%);
   /* A small perspective flex at release, not a flapping bird wing. */
-  transform: translate(calc((var(--throw-x) + var(--flight-x)) * (1 - var(--park))),
-      calc((var(--throw-y) + var(--flight-y)) * (1 - var(--park)))) rotate(calc(var(--throw-angle) + var(--flight-angle) + var(--gust-bank) * (1 - var(--land)))) perspective(900px) rotateX(calc(var(--wing-open) + var(--gust-wing)));
+  transform: translate(calc(var(--throw-x) + var(--flight-x)),
+      calc(var(--throw-y) + var(--flight-y))) rotate(calc(var(--throw-angle) + var(--flight-angle) + var(--gust-bank) * (1 - var(--land)))) perspective(900px) rotateX(calc(var(--wing-open) + var(--gust-wing)));
 }
 
 /* Scene roots stay attached to the actual section headings. Moving text or
@@ -464,7 +461,6 @@ header::before {
 }
 
 #design-archives h3 {
-  anchor-name: --book-stop;
   view-timeline: --desk-end x;
 }
 
@@ -504,12 +500,77 @@ header::before {
   background-image: url('assets/flight/books.svg');
 }
 
-/* Older browsers retain a viewport landing if anchor positioning is absent. */
-@supports (left: anchor(--book-stop left)) {
-  body {
-    --park-position: absolute;
-    --park-amount: 1;
-  }
+/* The parked copy is always local to the book heading. No anchor() or
+   animated position switch is involved. The two flight layers are hidden only
+   when this copy is revealed at the same touchdown coordinates. */
+#design-archives h3::after {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--hand-size) * .78 - var(--book-gap) -
+    var(--skid-distance) * (1 - var(--skid)) * (1 - var(--skid)));
+  /* h1 sets the text-track height (2em); h3 is 1.17em. Account for their
+     line-box height difference when locating the shared viewport desk line. */
+  top: calc(var(--rest-top) - 1lh * (2 / 1.17 - 1));
+  width: calc(var(--hand-size) * .78);
+  aspect-ratio: 3 / 1;
+  background: url('plane.png') center / 100% 100% no-repeat;
+  opacity: var(--park);
+  z-index: 13;
+  pointer-events: none;
+}
+
+/* Codex, 2026-11-30 — requested one-off visual echoes of the supplied text.
+   New props extend the existing native SVG/pencil illustration set. */
+#zen-preamble p:first-of-type code:nth-of-type(2),
+#zen-requirements > ul:last-of-type > li:last-child,
+#zen-explanation p:last-of-type,
+#zen-participation p { position: relative; }
+
+#zen-preamble p:first-of-type code:nth-of-type(2)::before {
+  content: '';
+  position: absolute;
+  --organizer-height: clamp(100px, 28vh, 220px);
+  left: 0;
+  top: calc(100dvh - var(--organizer-height) - 35px);
+  height: var(--organizer-height);
+  aspect-ratio: 500 / 230;
+  background: url('assets/flight/organizer.svg') center / contain no-repeat;
+  pointer-events: none;
+}
+
+#zen-requirements > ul:last-of-type > li:last-child::before {
+  content: '';
+  position: absolute;
+  --sketch-width: min(580px, 85vw);
+  left: 1em;
+  top: calc(100dvh - var(--sketch-width) * 170 / 600 - 36px);
+  width: var(--sketch-width);
+  aspect-ratio: 600 / 170;
+  background: url('assets/flight/sketchbook.svg') center / contain no-repeat;
+  pointer-events: none;
+}
+
+#zen-explanation p:last-of-type::before {
+  content: '';
+  position: absolute;
+  left: 1em;
+  top: 90px;
+  width: min(600px, 90vw);
+  aspect-ratio: 940 / 310;
+  background: url('assets/flight/framed-designs.svg') center / contain no-repeat;
+  pointer-events: none;
+}
+
+#zen-participation p::before {
+  content: '';
+  position: absolute;
+  --zen-height: clamp(100px, 24vh, 190px);
+  right: 1em;
+  top: calc(100dvh - var(--zen-height) - 35px);
+  height: var(--zen-height);
+  aspect-ratio: 420 / 230;
+  background: url('assets/flight/zen-fan-stones.svg') center / contain no-repeat;
+  pointer-events: none;
 }
 
 /* Only attach animations when the browser can drive them from scroll. */
@@ -652,7 +713,6 @@ header::before {
     @keyframes park-plane {
       to {
         --park: var(--park-amount);
-        --plane-position: var(--park-position);
       }
     }
 

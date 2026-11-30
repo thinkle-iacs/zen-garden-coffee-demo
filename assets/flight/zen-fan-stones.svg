@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 230">
+  <!-- Codex, 2026-11-30: folded paper fan and a small pebble arrangement. -->
+  <defs><filter id="paper"><feTurbulence baseFrequency=".6" numOctaves="3" seed="2" result="n"/><feColorMatrix in="n" type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in" result="c"/><feBlend in="SourceGraphic" in2="c" mode="soft-light"/></filter></defs>
+  <g stroke="#8c7f68" stroke-width="1.5" stroke-linejoin="round" filter="url(#paper)">
+    <path d="M27 106 Q55 15 151 22 Q224 27 255 112 L145 196 Z" fill="#d9c3a3"/>
+    <path d="M37 105 Q72 31 150 33 Q219 43 244 110 L163 168 L127 166 Z" fill="#e9dfc3"/>
+    <path d="M145 196 L27 106 M145 196 L48 67 M145 196 L83 36 M145 196 L128 23 M145 196 L173 27 M145 196 L218 60 M145 196 L255 112" fill="none" stroke="#b6a17c" stroke-width="2.3"/>
+    <path d="M83 112 Q110 97 129 74 M108 98 Q105 80 92 78 M115 90 Q136 93 145 81" fill="none" stroke="#82927b" stroke-width="2"/>
+    <circle cx="182" cy="73" r="18" fill="#c68d7e" opacity=".85" stroke="none"/>
+    <circle cx="145" cy="196" r="5" fill="#a88b63"/>
+    <path d="M255 187 C240 163 267 147 307 150 C341 151 364 172 348 190 C326 207 273 206 255 187 Z" fill="#a9aaa2"/>
+    <path d="M271 150 C262 131 282 116 309 119 C340 122 344 142 326 153 C310 162 281 161 271 150 Z" fill="#c1bfb2"/>
+    <path d="M284 117 C277 102 292 90 309 94 C327 96 331 108 322 118 C313 124 294 126 284 117 Z" fill="#b3b7a9"/>
+    <path d="M362 194 C352 180 366 168 385 171 C410 175 412 191 396 200 C385 205 371 203 362 194 Z" fill="#a1a8a0"/>
+    <path d="M269 185 Q303 195 335 183 M282 145 Q303 153 325 143" fill="none" stroke="#d0cdbd" stroke-width="1"/>
+  </g>
+</svg>

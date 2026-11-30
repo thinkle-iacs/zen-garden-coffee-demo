@@ -10,10 +10,11 @@ Tom's original work is saved in commit `80d0055` on `codex/screencast-new-design
 | `#zen-resources::before` | Far wing and plane keel | Original `plane.png`, clipped in CSS |
 | `header::before` | Foreground thumb | Original `launch-hand.png`, clipped and feathered in CSS |
 | `#zen-resources::after` | Near wing | Original `plane.png`, clipped in CSS |
+| `#design-archives h3::after` | Parked plane, revealed at touchdown | Original `plane.png`, complete sprite |
 
 All four layers share the same pinch point. Registered CSS custom properties on `body` animate the launch once and pass its coordinates to each layer. The thumb rotates around its base; the near wing flexes at release and in the fan's gust.
 
-The plane layers use Resources hooks because their book anchor must precede them in the DOM for CSS anchor positioning. Their screen position during launch is still shared with the hand.
+Flight uses two fixed Resources pseudo-elements. At touchdown these hide and a complete plane sprite already positioned relative to the Archives heading becomes visible. The parked copy slides locally and remains attached to that heading; no `anchor()` function or animated positioning-mode switch is used.
 
 The wrist's cut edge stays offscreen during the throw. `h1::after` is once again Tom's original inline “(scroll right)” cue with its original margin and type size.
 
@@ -25,8 +26,8 @@ The wrist's cut edge stays offscreen during the throw. `h1::after` is once again
 - **Approaching the fan:** the plane descends toward the fan. The approach low point and lift are shifted 150px later, so it passes farther to the right before rising. This uses the explanation heading's named horizontal view timeline, rather than a fixed percentage of total page length.
 - **Passing the fan:** its up/right-facing head blows the plane upward; brief banking and wing flex suggest buffeting. The rotor turns in the tilted head rather than rotating the whole projected ellipse.
 - **After the fan:** a gentle 14,000px glide replaces the steep final descent. Vertical travel is capped at the desk level.
-- **Approaching Archives:** the plane touches down about 16px above the lower edge, just before the single reference-book stack. The parked sprite has its own explicit desk-height top position and zero vertical flight translation.
-- **Skid:** the plane switches from viewport-fixed flight to absolute page positioning without a jump. Over 70–160px of desk travel it slows to a halt; the quadratic remaining-distance curve gives a steadily decreasing speed in page coordinates.
+- **Approaching Archives:** the plane touches down about 16px above the lower edge, just before the single reference-book stack. The parked sprite has its own desk-height top position relative to the Archives heading and no flight transform.
+- **Skid:** the visible plane hands off from the fixed flight layers to the local parked sprite. Over 70–160px of desk travel it slows to a halt; the quadratic remaining-distance curve gives a steadily decreasing speed in page coordinates.
 - **Stopped:** its document position remains constant beside the books. Further scrolling carries it off the left side. Both landing and skid use the Archives timeline, so expanding the design menu moves the landing scene with its books.
 
 One flower patch is attached to the preamble heading. Every scene prop appears once; do not repeat flowers, books or other props elsewhere. A rendering filter removes the generated flower PNG's low-opacity white rectangular backdrop. The image itself is preserved.
@@ -36,6 +37,10 @@ Text-linked desk details:
 - A sage pencil bin near the opening explanation. The pencils lean outward against the left and right rim; their lower shafts continue behind the cup wall.
 - A little eraser and pencil scribbles beside **“We must clear the mind of the past.”** The illustration shifts gently as that sentence passes.
 - A penciled wooden ruler beneath **“Rules of the Garden.”** It rocks slightly as its heading passes.
+- A shallow cell organizer under the literal **`<table>`** reference, holding paperclips, rubber bands, binder clips, pins, buttons and notes.
+- A framed gallery beneath **“radically different designs”**: original miniature homages to Van Gogh, Warhol, Duchamp and Rothko, in the same pencil/paper rendering style.
+- A folding paper fan and pebbles beneath **“find the way to web enlightenment.”**
+- An open floor sketchbook with three visibly different layout studies under **“Create 3 unique designs.”**
 - A gold star desk award on a wooden base beneath **Honors requirements**.
 - One reference-book stack beneath **Archives**. The plane stops just short of it; Resources has no second stack.
 
@@ -55,7 +60,7 @@ The clearance values are additional spacing controls, not exact pixel gaps betwe
 
 ## Useful adjustments while recording
 
-Search `style3.css` for `--hand-size`, `--launch-left`, `--launch-top`, `--throw-distance`, `--fan-size`, `--approach-y`, `--gust-height`, `--landing-y`, `--rest-top`, `--glide-distance`, `--skid-distance` and `--book-gap`. These control assembly framing and flight heights. `approach-fan` and `fan-buffet` use `--fan-scene`; their `animation-range` values control when the dip and gust happen relative to the fan heading. `landing`, `park-plane` and `skid` use `--desk-end`, the Archives heading timeline. `--skid-start` computes the touchdown point from the plane width, cruise position, desired book gap and skid distance. CSS `anchor()` locates the stopping point relative to the Archives heading. Browsers without anchor positioning retain a viewport-fixed bottom landing.
+Search `style3.css` for `--hand-size`, `--launch-left`, `--launch-top`, `--throw-distance`, `--fan-size`, `--approach-y`, `--gust-height`, `--landing-y`, `--rest-top`, `--glide-distance`, `--skid-distance` and `--book-gap`. These control assembly framing and flight heights. `approach-fan` and `fan-buffet` use `--fan-scene`; their `animation-range` values control when the dip and gust happen relative to the fan heading. `landing`, `park-plane` and `skid` use `--desk-end`, the Archives heading timeline. `--skid-start` computes the touchdown point from the plane width, cruise position, desired book gap and skid distance. The parked sprite uses ordinary absolute positioning relative to the Archives heading; its local left offset is the book gap plus the remaining skid distance.
 
 All illustration layers ignore pointer events; links render above them. This pass changes no HTML, JavaScript, npm dependencies or build setup. The project uses plain static HTML/CSS; the existing Google font falls back to sans-serif when unavailable.
 
@@ -81,3 +86,13 @@ Artwork provenance and exact generation prompts: [assets/flight/ARTWORK.md](asse
 ### Clearance follow-up, 2026-11-30
 
 Preserved Tom's `350px` timing and reformatted CSS in a separate checkpoint before adding the controls. Chromium rendered-box sweeps at 1440×900, 1440×600, 900×600 and 390×844 showed positive fan and trophy gaps whenever their horizontal bounds overlapped: roughly 25–36px above the full fan sprite box and 68px above the full trophy sprite box. A targeted 1440×320 follow-up also showed positive gaps (about 2px and 68px) and no vertical offscreen positions. These boxes include transparent margins; the visible artwork has additional clearance. Visually reviewed desktop fan/trophy passages and the post-award glide. Instructor visual tuning remains pending.
+
+### Local parked-layer follow-up, 2026-11-30
+
+The reported all-at-once disappearance was not reproduced in the existing Chromium renderer at the supplied screenshot's approximate viewport/scroll coordinates, although a partial plane should still be visible there. To remove the fragile handoff path, the flight layers now remain fixed for their entire lifetime and fade out discretely when a separate, Archives-local parked sprite is revealed. There is no CSS anchor lookup or switch from fixed to absolute on the flying elements.
+
+Verification checks the painted result, not only geometry: 46 screenshots at 1414×886 CSS pixels, at both 1× and 2× device pixel ratios, across 1px touchdown steps and 10px steps around the screenshot's apparent disappearance point. All samples contained the expected cream-colored plane pixels. The stopped sprite's document coordinates had zero drift in both scale runs. Reviewed later frames showing the remaining tip leaving the left edge gradually. The local line-box compensation places the parked sprite within about 1–2px vertically of the flying sprite at touchdown. Other browser engines remain unverified.
+
+Four new scene assets were visually reviewed and XML-validated. Each new scene is generated by one matching CSS hook. Original HTML and JavaScript remain unchanged.
+
+Final scene checks: with View All Designs expanded to 25 entries, the parked plane remains painted at the screenshot's relative scroll position; flight opacity is 0 and parked opacity is 1. All four new SVGs loaded successfully. Reduced-motion mode reports zero active animations; the final browser console has no errors/warnings.

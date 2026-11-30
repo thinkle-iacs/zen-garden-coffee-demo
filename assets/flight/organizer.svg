@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 230">
+  <!-- Codex, 2026-11-30: a literal table of desk-organizer cells. -->
+  <defs><filter id="paper"><feTurbulence baseFrequency=".65" numOctaves="3" seed="5" result="n"/><feColorMatrix in="n" type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in" result="c"/><feBlend in="SourceGraphic" in2="c" mode="soft-light"/></filter><path id="clip" d="M0 32 V3 C0-14 21-14 21 3 V39 C21 53-7 55-7 37 V-1 C-7-26 31-25 31-1 V35" fill="none" stroke="#8e978d" stroke-width="3" stroke-linecap="round"/></defs>
+  <g stroke="#8c7f69" stroke-width="1.6" stroke-linejoin="round" filter="url(#paper)">
+    <path d="M40 26 L459 26 L481 187 L19 187 Z" fill="#c7bca1"/>
+    <path d="M19 187 L481 187 L481 209 L19 209 Z" fill="#a99d81"/>
+    <path d="M50 36 L450 36 L466 178 L33 178 Z" fill="#e1d8bf"/>
+    <path d="M177 35 L173 180 M312 35 L319 180 M42 104 L459 104" fill="none" stroke="#a69a7e" stroke-width="7"/>
+    <path d="M177 35 L173 177 M312 35 L319 177 M42 101 L459 101" fill="none" stroke="#eee3c8" stroke-width="3"/>
+    <g transform="translate(83 54) scale(.7)"><use href="#clip"/><use href="#clip" transform="translate(47 6) rotate(24)"/></g>
+    <g fill="none" stroke="#bb9a67" stroke-width="3"><ellipse cx="232" cy="68" rx="29" ry="13" transform="rotate(-12 232 68)"/><ellipse cx="260" cy="76" rx="24" ry="11" transform="rotate(17 260 76)"/></g>
+    <g fill="#979d90"><path d="M352 55 H381 V82 H352 Z"/><path d="M391 65 H418 V90 H391 Z"/></g>
+    <path d="M357 55 C345 30 387 30 376 55 M396 65 C385 39 426 39 413 65" fill="none" stroke="#b3b8af" stroke-width="3"/>
+    <g fill="#d9d1bd" stroke="#9b9587"><ellipse cx="85" cy="140" rx="10" ry="6"/><path d="M84 143 L79 164 M84 143 L92 160"/><ellipse cx="119" cy="135" rx="10" ry="6"/><path d="M119 139 L115 158 M119 139 L128 155"/></g>
+    <g fill="#d4bc84"><circle cx="222" cy="139" r="9"/><circle cx="251" cy="150" r="8"/><circle cx="278" cy="131" r="10"/></g>
+    <g fill="#d4af9c"><path d="M351 119 L422 119 L427 161 L347 161 Z"/><path d="M352 124 H421 M351 130 H422 M350 136 H423 M349 142 H424" fill="none" stroke="#e8d5b6" stroke-width="2"/></g>
+  </g>
+</svg>
