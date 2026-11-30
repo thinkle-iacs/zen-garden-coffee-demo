@@ -27,8 +27,11 @@ body {
       transparent 500px),
     linear-gradient(to right, white, black);
 
-  background-size: 34900px 100%;
-  background-repeat: no-repeat;
+  /* Codex, 2026-11-30: keep the white text band continuous, and continue
+     the finite daylight-to-night gradient with solid black after its end. */
+  background-color: #000;
+  background-size: 1px 100%, 34900px 100%;
+  background-repeat: repeat-x, no-repeat;
   width: 31900px;
   min-height: 100dvh;
   overflow-y: hidden;
@@ -870,6 +873,19 @@ a:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   a { transition: none; }
+}
+
+/* Instructor-requested postscript. It follows all existing content in the
+   horizontal track, at the same reading height, without changing the HTML. */
+.page-wrapper::after {
+  content: "This design is an example of what's possible working with AI. The images and animations were done by Mr. Hinkle working in concert with GPT-6.1 from OpenAI";
+  display: block;
+  flex: 0 0 auto;
+  margin-left: 4em;
+  margin-right: 3em;
+  color: #605a4b;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 /* Compact windows: shrink the assembly together, never move it by negative vh.

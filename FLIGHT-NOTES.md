@@ -102,3 +102,9 @@ Final scene checks: with View All Designs expanded to 25 entries, the parked pla
 Links use bold deep-green ink, changing to warm brown on hover/focus. A 180ms left-to-right underline uses `background-size`, so it does not shift text. Keyboard focus adds a visible outline. Touch devices get a resting underline, and reduced-motion mode removes the transition. Design links remain 24px/800 weight; author links and “by” credits are 20.4px with author weight 500 and a quieter warm-gray color.
 
 Chromium checks: underline progressed from 0% through about 64% to 100%; keyboard Tab/Shift+Tab produced the underline and focus outline; reduced-motion transition duration was 0s. Visually reviewed the design/author hierarchy and the updated airplane study in the sketchbook.
+
+### Closing credit and background continuation, 2026-11-30
+
+The instructor-provided postscript follows all existing content through `.page-wrapper::after`, with the corrected phrase “working in concert with GPT-6.1 from OpenAI.” It uses the existing horizontal reading track and does not change HTML or row height.
+
+The daylight-to-night gradient retains its 34,900px span. Solid black continues after it; the vertical white reading-band gradient repeats horizontally as a 1px-wide tile. This avoids a white reset or vertical stripe when the design list or closing credit extends the document. Expanded-menu pixel checks on either side of the old cutoff were identical at y=80, 400, 700 and 850; the expanded tail is black below the reading band. Reviewed normal and expanded closing-credit screenshots.
