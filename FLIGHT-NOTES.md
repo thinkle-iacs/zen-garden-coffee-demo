@@ -41,6 +41,18 @@ Text-linked desk details:
 
 Flowers sway, the fan turns and the eraser/ruler move only with scrolling. Scrolling back reverses the choreography. There are no clock-driven animations.
 
+## Clearance controls
+
+In the main `body` variables:
+
+```css
+--fan-lift-offset: 350px; /* Tom's timing: larger lifts later */
+--fan-clearance: 60px;   /* larger keeps the approach HIGHER above the fan */
+--trophy-clearance: 40px; /* larger holds the plane HIGHER above the award */
+```
+
+The clearance values are additional spacing controls, not exact pixel gaps between the irregular illustrations. Fan clearance subtracts from the approach's downward travel. A separate Honors view timeline holds the glide above the trophy until the plane's tail has cleared it, then releases the ceiling gradually. Changing the fan control does not move the trophy. The award scales with available window height so short windows have room for the plane above it.
+
 ## Useful adjustments while recording
 
 Search `style3.css` for `--hand-size`, `--launch-left`, `--launch-top`, `--throw-distance`, `--fan-size`, `--approach-y`, `--gust-height`, `--landing-y`, `--rest-top`, `--glide-distance`, `--skid-distance` and `--book-gap`. These control assembly framing and flight heights. `approach-fan` and `fan-buffet` use `--fan-scene`; their `animation-range` values control when the dip and gust happen relative to the fan heading. `landing`, `park-plane` and `skid` use `--desk-end`, the Archives heading timeline. `--skid-start` computes the touchdown point from the plane width, cruise position, desired book gap and skid distance. CSS `anchor()` locates the stopping point relative to the Archives heading. Browsers without anchor positioning retain a viewport-fixed bottom landing.
@@ -65,3 +77,7 @@ Artwork provenance and exact generation prompts: [assets/flight/ARTWORK.md](asse
 - The earlier report of the plane disappearing below the screen was not reproduced in Chromium before these corrections. The steep 1,200px landing descent was confirmed and replaced; the resting sprite now has an explicit desk-height position independent of the flight transform.
 - WebKit launch did not complete and was canceled. This is Chromium verification, not Safari verification. Instructor review remains pending.
 - References: [timeline-scope](https://developer.mozilla.org/en-US/docs/Web/CSS/timeline-scope), [view-timeline](https://developer.mozilla.org/en-US/docs/Web/CSS/view-timeline), [CSS anchor()](https://developer.mozilla.org/en-US/docs/Web/CSS/anchor).
+
+### Clearance follow-up, 2026-11-30
+
+Preserved Tom's `350px` timing and reformatted CSS in a separate checkpoint before adding the controls. Chromium rendered-box sweeps at 1440×900, 1440×600, 900×600 and 390×844 showed positive fan and trophy gaps whenever their horizontal bounds overlapped: roughly 25–36px above the full fan sprite box and 68px above the full trophy sprite box. A targeted 1440×320 follow-up also showed positive gaps (about 2px and 68px) and no vertical offscreen positions. These boxes include transparent margins; the visible artwork has additional clearance. Visually reviewed desktop fan/trophy passages and the post-award glide. Instructor visual tuning remains pending.
