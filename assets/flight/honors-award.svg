@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 330">
+  <!-- Codex, 2026-11-30: small desk award for the Honors heading. -->
+  <defs><linearGradient id="gold" x2="1" y2=".8"><stop stop-color="#f1d994"/><stop offset=".5" stop-color="#d1b268"/><stop offset="1" stop-color="#a78a47"/></linearGradient><filter id="paper"><feTurbulence baseFrequency=".65" numOctaves="3" seed="6" result="n"/><feColorMatrix in="n" type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in" result="c"/><feBlend in="SourceGraphic" in2="c" mode="soft-light"/></filter></defs>
+  <g stroke="#78664c" stroke-width="2" stroke-linejoin="round" filter="url(#paper)">
+    <path d="M136 115 L165 115 L161 230 L181 245 L119 245 L141 230 Z" fill="url(#gold)"/>
+    <path d="M151 24 L171 76 L228 81 L184 117 L197 174 L150 143 L102 175 L116 117 L72 81 L129 76 Z" fill="url(#gold)"/>
+    <path d="M151 24 L150 103 L72 81 M150 103 L102 175 M150 103 L197 174 M150 103 L228 81" fill="none" stroke="#e8cd87" stroke-width="1.5"/>
+    <path d="M68 245 L230 245 L252 270 L46 270 Z" fill="#b69a77"/>
+    <path d="M46 270 L252 270 L252 310 L46 310 Z" fill="#967c61"/>
+    <path d="M76 277 L224 277 L224 302 L76 302 Z" fill="#d7bf7d" stroke-width="1.2"/>
+    <text x="150" y="295" text-anchor="middle" font-family="Georgia,serif" font-size="15" letter-spacing="3" fill="#6e5d42" stroke="none">HONORS</text>
+  </g>
+</svg>

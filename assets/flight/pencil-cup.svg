@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360">
+  <!-- Codex, 2026-11-30: pencil bin in the existing pencil/watercolor palette. -->
+  <defs>
+    <linearGradient id="tin" x2="1" y2=".15"><stop stop-color="#a5b099"/><stop offset=".45" stop-color="#d5d9bd"/><stop offset="1" stop-color="#929e87"/></linearGradient>
+    <filter id="paper"><feTurbulence baseFrequency=".65" numOctaves="3" seed="4" result="n"/><feColorMatrix in="n" type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in" result="c"/><feBlend in="SourceGraphic" in2="c" mode="soft-light"/></filter>
+    <g id="pencil" stroke="#746953" stroke-width="1.5" stroke-linejoin="round"><path d="M-6 0 L0-29 L6 0 Z" fill="#dfc79a"/><path d="M-2-20 L0-29 L2-20" fill="#6c6456"/><path d="M-6 0 H6 V203 H-6 Z" fill="currentColor"/><path d="M-1 1 V199" fill="none" stroke="#f0dfb8" opacity=".7"/></g>
+  </defs>
+  <g filter="url(#paper)">
+    <ellipse cx="151" cy="171" rx="88" ry="24" fill="#858f78" stroke="#696b58" stroke-width="2"/>
+    <use href="#pencil" transform="translate(97 53) rotate(-14)" color="#c7a661"/>
+    <use href="#pencil" transform="translate(127 43) rotate(-3)" color="#b77d72"/>
+    <use href="#pencil" transform="translate(160 62) rotate(8)" color="#859d91"/>
+    <use href="#pencil" transform="translate(191 42) rotate(16)" color="#d0af66"/>
+    <use href="#pencil" transform="translate(206 84) rotate(24)" color="#96a8ad"/>
+    <use href="#pencil" transform="translate(143 88) rotate(-10)" color="#a49ab0"/>
+    <g stroke="#696b58" stroke-width="2" fill="url(#tin)">
+      <path d="M64 170 Q150 208 238 170 L226 314 Q151 348 77 314 Z"/>
+      <path d="M64 170 Q150 208 238 170 L238 181 Q150 216 65 181 Z" fill="#dedfc7"/>
+      <path d="M77 308 Q151 340 226 308 L226 317 Q151 349 77 317 Z" fill="#a8b19a"/>
+    </g>
+    <g fill="none" stroke="#8c9880" stroke-width="1" opacity=".55"><path d="M88 205 L96 304 M111 213 L116 312 M137 219 L138 317 M163 219 L163 318 M188 214 L186 312 M214 204 L207 305"/></g>
+    <ellipse cx="151" cy="264" rx="35" ry="27" fill="#e5dfc5" stroke="#999d83" stroke-width="1.5"/>
+    <g stroke="#7e8870" fill="none" stroke-width="1.5"><path d="M137 270 L156 248 L164 256 L145 278 Z M137 270 L135 281 L145 278 M155 250 L162 256"/></g>
+  </g>
+</svg>

@@ -42,3 +42,11 @@ Codex drew these native SVG additions using the established sage/cream/pencil pa
 - `ruler.svg`: wooden ruler, attached to “Rules of the Garden.”
 
 These are code-authored illustrations, not generated bitmap replacements. `fan-rotor.svg` also gained grayscale grain to remove the colored-noise speckles.
+
+## Desk props added after the landing feedback
+
+The requested office props extend the existing editable SVG illustration set. Codex authored these directly as vector artwork, using pencil-colored contours, muted watercolor colors and the same grayscale paper-grain filter. No image-generation request or API fallback was used for these assets.
+
+- `pencil-cup.svg`: sage metal bin with six colored pencils, attached to the opening summary.
+- `honors-award.svg`: faceted gold star on a small wooden desk base with an Honors plate, attached to the Honors heading.
+- `books.svg`: horizontal reference-book stack with two leaning upright books and a ribbon bookmark; used at Archives and Resources. The Archives heading also anchors the airplane's final stop.

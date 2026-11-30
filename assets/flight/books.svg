@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300">
+  <!-- Codex, 2026-11-30: desk reference books, with paper/page textures. -->
+  <defs><filter id="paper"><feTurbulence baseFrequency=".6" numOctaves="3" seed="3" result="n"/><feColorMatrix in="n" type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in" result="c"/><feBlend in="SourceGraphic" in2="c" mode="soft-light"/></filter></defs>
+  <g stroke="#726957" stroke-width="2" stroke-linejoin="round" filter="url(#paper)">
+    <g transform="rotate(-2 160 260)">
+      <path d="M23 236 L271 236 L286 247 L280 286 L23 286 Q10 262 23 236 Z" fill="#899e9c"/>
+      <path d="M43 244 L273 244 L270 278 L43 278 Z" fill="#eae1c8"/>
+      <path d="M52 252 L264 252 M50 259 L264 259 M50 266 L265 266 M52 272 L263 272" fill="none" stroke="#bdb19b" stroke-width=".8"/>
+      <path d="M22 238 Q10 261 22 285 L44 279 L44 244 Z" fill="#849793"/>
+    </g>
+    <g transform="rotate(3 165 225)">
+      <path d="M41 190 L291 190 L291 238 L41 238 Q28 216 41 190 Z" fill="#b98577"/>
+      <path d="M62 198 L281 198 L281 230 L62 230 Z" fill="#eee5cf"/>
+      <path d="M69 205 L273 205 M68 213 L272 213 M68 221 L274 221" fill="none" stroke="#bdb19b" stroke-width=".8"/>
+      <path d="M41 192 Q29 214 41 237 L63 231 L63 198 Z" fill="#ab756b"/>
+      <path d="M213 199 L224 199 L224 253 L219 248 L213 253 Z" fill="#a9b493" stroke-width="1"/>
+    </g>
+    <path d="M49 151 L263 149 L270 159 L268 191 L49 193 Q38 173 49 151 Z" fill="#d4bd7b"/>
+    <path d="M66 158 L260 157 L259 185 L66 186 Z" fill="#f0e6cd"/>
+    <path d="M73 165 L251 164 M72 173 L251 172 M74 180 L250 179" fill="none" stroke="#bdb19b" stroke-width=".8"/>
+    <g transform="rotate(-8 347 270)">
+      <path d="M306 72 L343 69 L348 282 L309 284 Z" fill="#9da88e"/>
+      <path d="M343 69 L356 76 L360 281 L348 282 Z" fill="#dcd4bc"/>
+      <path d="M313 95 L337 93 M314 103 L338 101 M320 246 L343 245" fill="none" stroke="#ded8ad" stroke-width="2"/>
+    </g>
+    <g transform="rotate(6 397 270)">
+      <path d="M363 95 L404 95 L404 282 L363 282 Z" fill="#b5a39e"/>
+      <path d="M404 95 L416 101 L416 281 L404 282 Z" fill="#e4dbc4"/>
+      <path d="M369 115 H398 M369 122 H398 M370 255 H398" fill="none" stroke="#e5d8b6" stroke-width="2"/>
+    </g>
+  </g>
+</svg>
