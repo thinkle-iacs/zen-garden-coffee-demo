@@ -165,6 +165,9 @@ body {
   --throw-distance: max(0px, min(180px, calc(var(--hand-size) * .42),
     calc(83vw - var(--launch-left) - var(--hand-size) * 1.6 - 30px)));
   --fan-size: clamp(110px, 35vh, 340px);
+  /* Codex, 2026-11-30 — requested manual control for the fan encounter.
+     Larger = lift later, farther past the fan; smaller = lift earlier. */
+  --fan-lift-offset: 150px;
   --flower-size: min(760px, 92vw);
   --approach-y: max(0px, calc(100dvh - var(--launch-top) -
     var(--hand-size) * .075 - var(--fan-size) * .714 - var(--hand-size) * .26 - 20px));
@@ -418,8 +421,8 @@ header::before {
       animation-timeline: scroll(root x), scroll(root x), scroll(root x),
         scroll(root x), scroll(root x), --fan-scene, --fan-scene, --desk-end, --desk-end, --desk-end;
       animation-range: 0px 600px, 430px 600px, 600px 1400px,
-        600px 100%, 530px 1100px, cover -150% cover calc(48% + 150px),
-        cover calc(48% + 150px) cover calc(82% + 150px),
+        600px 100%, 530px 1100px, cover -150% cover calc(48% + var(--fan-lift-offset)),
+        cover calc(48% + var(--fan-lift-offset)) cover calc(82% + var(--fan-lift-offset)),
         cover calc(var(--skid-start) - var(--glide-distance)) cover var(--skid-start),
         cover calc(var(--skid-start) - 1px) cover var(--skid-start),
         cover var(--skid-start) cover calc(var(--skid-start) + var(--skid-distance) * 2);
