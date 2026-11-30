@@ -49,4 +49,8 @@ The requested office props extend the existing editable SVG illustration set. Co
 
 - `pencil-cup.svg`: sage metal bin with six colored pencils, attached to the opening summary.
 - `honors-award.svg`: faceted gold star on a small wooden desk base with an Honors plate, attached to the Honors heading.
-- `books.svg`: horizontal reference-book stack with two leaning upright books and a ribbon bookmark; used at Archives and Resources. The Archives heading also anchors the airplane's final stop.
+- `books.svg`: horizontal reference-book stack with two leaning upright books and a ribbon bookmark; displayed once at Archives. The Archives heading also anchors the airplane's final stop.
+
+### Rim contact correction
+
+The six pencils in `pencil-cup.svg` now lean outward into the left/right inner rim instead of fanning inward through empty space. The SVG barrel lengths were extended so their lower ends remain behind the cup wall. This is a native vector edit by Codex, 2026-11-30. Each prop is displayed once; only the Archives book stack and the preamble flower patch remain.

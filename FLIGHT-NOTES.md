@@ -22,27 +22,28 @@ The wrist's cut edge stays offscreen during the throw. `h1::after` is once again
 - **0–168px:** pull back, still gripping the plane. The pullback distance shrinks on narrow screens.
 - **168–600px:** throw forward; thumb opens between 430 and 600px.
 - **600–1400px:** hand leaves the shot; the plane continues on its own.
-- **Approaching the fan:** the plane descends toward the fan, about one plane-height above the previous approach. This uses the explanation heading's named horizontal view timeline, rather than a fixed percentage of total page length.
+- **Approaching the fan:** the plane descends toward the fan. The approach low point and lift are shifted 150px later, so it passes farther to the right before rising. This uses the explanation heading's named horizontal view timeline, rather than a fixed percentage of total page length.
 - **Passing the fan:** its up/right-facing head blows the plane upward; brief banking and wing flex suggest buffeting. The rotor turns in the tilted head rather than rotating the whole projected ellipse.
-- **Approaching Archives:** the plane descends and touches down about 16px above the lower edge, just before the reference-book stacks.
+- **After the fan:** a gentle 14,000px glide replaces the steep final descent. Vertical travel is capped at the desk level.
+- **Approaching Archives:** the plane touches down about 16px above the lower edge, just before the single reference-book stack. The parked sprite has its own explicit desk-height top position and zero vertical flight translation.
 - **Skid:** the plane switches from viewport-fixed flight to absolute page positioning without a jump. Over 70–160px of desk travel it slows to a halt; the quadratic remaining-distance curve gives a steadily decreasing speed in page coordinates.
 - **Stopped:** its document position remains constant beside the books. Further scrolling carries it off the left side. Both landing and skid use the Archives timeline, so expanding the design menu moves the landing scene with its books.
 
-Flower patches remain attached to the preamble and requirements headings. A rendering filter removes the generated flower PNG's low-opacity white rectangular backdrop. The image itself is preserved.
+One flower patch is attached to the preamble heading. Every scene prop appears once; do not repeat flowers, books or other props elsewhere. A rendering filter removes the generated flower PNG's low-opacity white rectangular backdrop. The image itself is preserved.
 
 Text-linked desk details:
 
-- A sage pencil bin full of colored pencils near the opening explanation.
+- A sage pencil bin near the opening explanation. The pencils lean outward against the left and right rim; their lower shafts continue behind the cup wall.
 - A little eraser and pencil scribbles beside **“We must clear the mind of the past.”** The illustration shifts gently as that sentence passes.
 - A penciled wooden ruler beneath **“Rules of the Garden.”** It rocks slightly as its heading passes.
 - A gold star desk award on a wooden base beneath **Honors requirements**.
-- Reference-book stacks beneath **Archives** and **Resources**. The plane stops just short of the Archives stack.
+- One reference-book stack beneath **Archives**. The plane stops just short of it; Resources has no second stack.
 
 Flowers sway, the fan turns and the eraser/ruler move only with scrolling. Scrolling back reverses the choreography. There are no clock-driven animations.
 
 ## Useful adjustments while recording
 
-Search `style3.css` for `--hand-size`, `--launch-left`, `--launch-top`, `--throw-distance`, `--fan-size`, `--approach-y`, `--gust-height`, `--landing-y`, `--skid-distance` and `--book-gap`. These control assembly framing and flight heights. `approach-fan` and `fan-buffet` use `--fan-scene`; their `animation-range` values control when the dip and gust happen relative to the fan heading. `landing`, `park-plane` and `skid` use `--desk-end`, the Archives heading timeline. `--skid-start` computes the touchdown point from the plane width, cruise position, desired book gap and skid distance. CSS `anchor()` locates the stopping point relative to the Archives heading. Browsers without anchor positioning retain a viewport-fixed bottom landing.
+Search `style3.css` for `--hand-size`, `--launch-left`, `--launch-top`, `--throw-distance`, `--fan-size`, `--approach-y`, `--gust-height`, `--landing-y`, `--rest-top`, `--glide-distance`, `--skid-distance` and `--book-gap`. These control assembly framing and flight heights. `approach-fan` and `fan-buffet` use `--fan-scene`; their `animation-range` values control when the dip and gust happen relative to the fan heading. `landing`, `park-plane` and `skid` use `--desk-end`, the Archives heading timeline. `--skid-start` computes the touchdown point from the plane width, cruise position, desired book gap and skid distance. CSS `anchor()` locates the stopping point relative to the Archives heading. Browsers without anchor positioning retain a viewport-fixed bottom landing.
 
 All illustration layers ignore pointer events; links render above them. This pass changes no HTML, JavaScript, npm dependencies or build setup. The project uses plain static HTML/CSS; the existing Google font falls back to sans-serif when unavailable.
 
@@ -56,11 +57,11 @@ Artwork provenance and exact generation prompts: [assets/flight/ARTWORK.md](asse
 
 ### Latest 2026-11-30 revision checks
 
-- Chromium: 128 sampled poses across 1440×900, 1440×500, 1440×320, 900×600, 700×844, 390×844, 390×420 and 320×568. Flight silhouettes stayed inside the viewport before touchdown. Post-landing leftward exit is intentional.
-- Landing gaps measured 15.6–15.9px. After the skid, document-coordinate drift was zero in all eight windows, and the plane was fully off the left edge by the end.
-- Measured world positions during the desktop skid advanced by progressively smaller amounts before stopping; for example, approximately 28,523 → 28,592 → 28,642 → 28,672 → 28,682px. This verifies deceleration relative to the page rather than a plane that remains stuck to the viewport.
-- Visually checked the higher fan approach, pencil cup, Honors award, touchdown, stopped plane beside the books, and its subsequent leftward exit. Instructor review is still pending.
-- Reduced-motion emulation produced zero active animations.
+- Chromium: swept the fan-to-skid path in 90px scroll increments at 1440×900, 1440×600, 1440×320, 900×600, 390×844 and 390×420. Checked **2,272 actual rendered layer boxes** through Chrome's DOM API, including the wing, rather than only reconstructing positions from CSS variables. No box crossed below the viewport or above its top during that sweep. Leftward exit after landing is intentional.
+- Visually reviewed screenshots of the pencil-to-rim contacts, later fan encounter, middle of the long glide, touchdown and stopped plane beside the books.
+- Expanded-menu check: after stopping, the actual plane box stayed at document x ≈37,408.6px as scroll moved from 37,156 to 39,234px. Its rendered box remained within y ≈784.7–897.0 in a 900px-high window; it exited to the left.
+- Computed-style audit: exactly one flower patch, book stack, pencil cup, award, ruler and eraser are generated.
+- Reduced-motion emulation produced zero active animations. Final browser console had zero errors/warnings.
+- The earlier report of the plane disappearing below the screen was not reproduced in Chromium before these corrections. The steep 1,200px landing descent was confirmed and replaced; the resting sprite now has an explicit desk-height position independent of the flight transform.
+- WebKit launch did not complete and was canceled. This is Chromium verification, not Safari verification. Instructor review remains pending.
 - References: [timeline-scope](https://developer.mozilla.org/en-US/docs/Web/CSS/timeline-scope), [view-timeline](https://developer.mozilla.org/en-US/docs/Web/CSS/view-timeline), [CSS anchor()](https://developer.mozilla.org/en-US/docs/Web/CSS/anchor).
-- Expanded-menu check: 25 design entries moved the Archives anchor to about 37,778px. Touchdown and skid followed it; the stopped plane stayed at about 37,409px in document coordinates through the remaining scroll.
-- All three new SVG props loaded successfully. Final browser console had zero errors/warnings; all flight SVGs parse as XML.

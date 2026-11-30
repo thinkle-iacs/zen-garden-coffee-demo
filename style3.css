@@ -6,7 +6,9 @@
  * 2026-11-30 Codex revision: restore wrist framing and original scroll cue;
  * local fan-driven dip/gust, bottom landing, alpha cleanup, eraser/ruler jokes.
  * Next revision: higher fan approach, desk-relative skid/stop, pencil cup,
- * Honors award and reference-book stacks. Native SVG props by Codex.
+ * Honors award and a reference-book stack. Native SVG props by Codex.
+ * Further 2026-11-30 feedback: delayed fan lift, long gentle glide, explicit
+ * desk height, rim-supported pencils, and one instance of every scene prop.
  * Exact image prompts/provenance: assets/flight/ARTWORK.md.
  * Codex checks and tuning guide: FLIGHT-NOTES.md. Instructor review pending.
  */
@@ -169,10 +171,12 @@ body {
   --gust-height: max(0px, min(48vh, calc(var(--launch-top) +
     var(--approach-y) - var(--hand-size) * .25 - 110px)));
   /* Plane's visible lower edge sits 16px above the viewport bottom at rest. */
+  --rest-top: calc(100dvh - 16px - var(--hand-size) * .26 * .884);
+  --glide-distance: 14000px;
   --landing-y: calc(100dvh + 8px - var(--launch-top) - var(--hand-size) * .174);
-  --flight-y: calc((var(--approach-y) * var(--approach) -
+  --flight-y: min(var(--landing-y), calc((var(--approach-y) * var(--approach) -
     var(--gust-height) * var(--gust)) * (1 - var(--land)) +
-    var(--landing-y) * var(--land));
+    var(--landing-y) * var(--land)));
   --plane-position: fixed;
   --park-position: fixed;
   --park-amount: 0;
@@ -246,13 +250,16 @@ header::before {
   left: calc((var(--launch-left) + var(--hand-size) * .76) * (1 - var(--park)) +
     (anchor(--book-stop left, 100vw) - var(--hand-size) * .78 - var(--book-gap) -
       var(--skid-distance) * (1 - var(--skid)) * (1 - var(--skid))) * var(--park));
-  top: calc(var(--launch-top) - var(--hand-size) * .055);
+  /* Pin the landed sprite directly to the desk; do not carry the flight's
+     inherited vertical transform into its absolute-positioned resting pose. */
+  top: calc((var(--launch-top) - var(--hand-size) * .055) * (1 - var(--park)) +
+    var(--rest-top) * var(--park));
   width: calc(var(--hand-size) * .78);
   aspect-ratio: 3 / 1;
   background-image: url('plane.png');
   transform-origin: 16.6667% 59.6154%;
   transform: translate(calc((var(--throw-x) + var(--flight-x)) * (1 - var(--park))),
-      calc(var(--throw-y) + var(--flight-y)))
+      calc((var(--throw-y) + var(--flight-y)) * (1 - var(--park))))
     rotate(calc(var(--throw-angle) + var(--flight-angle) + var(--gust-bank) * (1 - var(--land))));
 }
 
@@ -268,7 +275,7 @@ header::before {
   clip-path: polygon(7.1% 88.5%, 14.7% 54.3%, 94.8% 56.8%);
   /* A small perspective flex at release, not a flapping bird wing. */
   transform: translate(calc((var(--throw-x) + var(--flight-x)) * (1 - var(--park))),
-      calc(var(--throw-y) + var(--flight-y)))
+      calc((var(--throw-y) + var(--flight-y)) * (1 - var(--park))))
     rotate(calc(var(--throw-angle) + var(--flight-angle) + var(--gust-bank) * (1 - var(--land))))
     perspective(900px) rotateX(calc(var(--wing-open) + var(--gust-wing)));
 }
@@ -281,8 +288,7 @@ header::before {
   position: relative;
 }
 
-#zen-preamble h3::before,
-#zen-requirements h3::before {
+#zen-preamble h3::before {
   content: '';
   position: absolute;
   top: calc(100dvh - var(--flower-size) / 3 - 70px);
@@ -362,8 +368,7 @@ header::before {
 
 #zen-summary::before,
 #zen-requirements h4::before,
-#design-archives h3::before,
-#zen-resources h3::before {
+#design-archives h3::before {
   content: '';
   position: absolute;
   pointer-events: none;
@@ -389,8 +394,7 @@ header::before {
   background-image: url('assets/flight/honors-award.svg');
 }
 
-#design-archives h3::before,
-#zen-resources h3::before {
+#design-archives h3::before {
   --books-width: clamp(230px, 40vw, 460px);
   left: 0;
   top: calc(100dvh - var(--books-width) * 300 / 460 - 32px);
@@ -414,9 +418,9 @@ header::before {
       animation-timeline: scroll(root x), scroll(root x), scroll(root x),
         scroll(root x), scroll(root x), --fan-scene, --fan-scene, --desk-end, --desk-end, --desk-end;
       animation-range: 0px 600px, 430px 600px, 600px 1400px,
-        600px 100%, 530px 1100px, cover -150% cover 48%,
-        cover 48% cover 82%,
-        cover calc(var(--skid-start) - min(1200px, 90vw)) cover var(--skid-start),
+        600px 100%, 530px 1100px, cover -150% cover calc(48% + 150px),
+        cover calc(48% + 150px) cover calc(82% + 150px),
+        cover calc(var(--skid-start) - var(--glide-distance)) cover var(--skid-start),
         cover calc(var(--skid-start) - 1px) cover var(--skid-start),
         cover var(--skid-start) cover calc(var(--skid-start) + var(--skid-distance) * 2);
     }
@@ -457,8 +461,7 @@ header::before {
       100% { --wing-open: 0deg; }
     }
 
-    #zen-preamble h3::before,
-    #zen-requirements h3::before {
+    #zen-preamble h3::before {
       animation: meadow-breeze linear both;
       animation-timeline: view(x);
     }
