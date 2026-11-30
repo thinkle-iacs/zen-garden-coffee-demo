@@ -1,15 +1,42 @@
-/**********************************
- * Design by: [your GitHub username]
- * Design name: [your design name]
- * Portfolio: [your published portfolio URL, when ready]
- * License: [choose a license]
- * Acknowledgments/Sources: [images, fonts, borrowed code, AI tool/date/help]
- **********************************/
-/* Starter CSS: replace these choices with your own design. */
-* { box-sizing: border-box; }
-body { margin: 0; background: #f2e9df; color: #20242a; font-family: system-ui, sans-serif; line-height: 1.6; }
-.page-wrapper { max-width: 60rem; margin: auto; padding: 1rem; background: #fff; }
-h1, h2, h3, h4 { line-height: 1.2; }
-a { color: #174c82; }
-a:focus-visible { outline: 3px solid #b54708; outline-offset: 3px; }
-/* Design the layout and all three sidebar menus yourself. */
+header {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Show aside as a frozen menu */
+aside {
+  position: fixed;
+  bottom: 8px;
+  right: 8px;
+}
+
+aside::after {
+  content: "-";
+  display: block;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  background: #00ff6e;
+  position: fixed;
+  right: 8px;
+  bottom: 8px;
+}
+
+aside .wrapper {
+  transform: translateY(100%);
+  transition: transform 0.3s ease-in-out;
+  opacity: 0;
+  display: none;
+  pointer-events: none;
+  background-color: white;
+}
+
+aside:hover .wrapper {
+  display: block;
+  transform: translateY(0);
+  pointer-events: auto;
+  opacity: 1;
+}

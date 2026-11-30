@@ -5,11 +5,75 @@
  * License: [choose a license]
  * Acknowledgments/Sources: [images, fonts, borrowed code, AI tool/date/help]
  **********************************/
+
+.page-wrapper {
+  display: grid;
+  grid-template-areas:
+    "left center right"
+    "bottom bottom bottom";
+  grid-template-rows: 80vh 20vh;
+  grid-template-columns: 30vw 40vw 30vw;
+}
+
+/* debug rule */
+aside,
+main,
+header,
+section {
+  border: 1px solid #00ff6e;
+}
+
+main,
+header,
+section {
+  overflow-y: auto;
+}
+
+aside {
+  grid-area: bottom;
+}
+
+main {
+  grid-area: left;
+}
+
+header {
+  grid-area: center;
+}
+
+section {
+  grid-area: right;
+}
+
+
+
 /* Starter CSS: replace these choices with your own design. */
-* { box-sizing: border-box; }
-body { margin: 0; background: #e7efe7; color: #20242a; font-family: system-ui, sans-serif; line-height: 1.6; }
-.page-wrapper { max-width: 60rem; margin: auto; padding: 1rem; background: #fff; }
-h1, h2, h3, h4 { line-height: 1.2; }
-a { color: #174c82; }
-a:focus-visible { outline: 3px solid #b54708; outline-offset: 3px; }
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #edf0f2;
+  color: #20242a;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.2;
+}
+
+a {
+  color: #174c82;
+}
+
+a:focus-visible {
+  outline: 3px solid #b54708;
+  outline-offset: 3px;
+}
+
 /* Design the layout and all three sidebar menus yourself. */

@@ -1,15 +1,416 @@
-/**********************************
- * Design by: [your GitHub username]
- * Design name: [your design name]
- * Portfolio: [your published portfolio URL, when ready]
- * License: [choose a license]
- * Acknowledgments/Sources: [images, fonts, borrowed code, AI tool/date/help]
- **********************************/
-/* Starter CSS: replace these choices with your own design. */
-* { box-sizing: border-box; }
-body { margin: 0; background: #edf0f2; color: #20242a; font-family: system-ui, sans-serif; line-height: 1.6; }
-.page-wrapper { max-width: 60rem; margin: auto; padding: 1rem; background: #fff; }
-h1, h2, h3, h4 { line-height: 1.2; }
-a { color: #174c82; }
-a:focus-visible { outline: 3px solid #b54708; outline-offset: 3px; }
-/* Design the layout and all three sidebar menus yourself. */
+@import url('https://fonts.googleapis.com/css2?family=Send+Flowers&family=Special+Elite&display=swap');
+
+body {
+  background-color: #402516;
+  /* Table image generated with ChatGPT from OpenAI */
+  background-image: url('table.png');
+  background-size: cover;
+  background-attachment: fixed;
+  color: white;
+  font-family: "Special Elite", monospace;
+  padding: 0;
+  margin: 0;
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+body a {
+  color: rgb(255, 235, 218);
+}
+
+
+header {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: "Send Flowers", cursive;
+}
+
+header h1,
+header h2 {
+  margin-right: 200px;
+}
+
+
+
+header::after {
+  content: "";
+  display: block;
+  position: absolute;
+  bottom: 84px;
+  right: 4px;
+  width: 400px;
+  height: 400px;
+  /* Animated cup image generated with ChatGPT from OpenAI */
+  background-image: url('animated-cup.svg');
+  background-size: contain;
+  transition: transform 700ms ease-out;
+  transform: rotate(3deg);
+
+}
+
+@starting-style {
+  header::after {
+    transform: rotate(-30deg);
+  }
+}
+
+/* preamble */
+.preamble {
+  display: grid;
+  grid-template-areas:
+    "heading heading"
+    "image graf1"
+    "image graf2"
+    "image graf3"
+    "image graf4";
+}
+
+.preamble::after {
+  content: "Start with a good roast";
+  display: grid;
+  place-content: end center;
+  font-size: 22px;
+  color: #e9bea4;
+  font-family: "Send Flowers", cursive;
+  grid-area: image;
+  width: 200px;
+  height: 200px;
+  /* Coffee bean image generated with ChatGPT from OpenAI */
+  background-image: url('beans.png');
+  background-size: contain;
+  place-self: center;
+}
+
+
+
+.requirements::before {
+  background-image: url('scone.png');
+  background-size: contain;
+  content: "";
+  display: block;
+  width: 200px;
+  height: 200px;
+  float: left;
+  transition: transform 0.3s ease-in-out;
+}
+
+.requirements:hover::before {
+  transform: rotate(-25deg);
+}
+
+.preamble h3 {
+  grid-area: heading;
+  text-align: center;
+}
+
+.preamble p:first-of-type {
+  grid-area: graf1;
+}
+
+.preamble p:nth-of-type(2) {
+  grid-area: graf2;
+}
+
+.preamble p:nth-of-type(3) {
+  grid-area: graf3;
+}
+
+.preamble p:nth-of-type(4) {
+  grid-area: graf4;
+}
+
+/* Typography */
+h1,
+h2 {
+  text-transform: lowercase;
+  margin-block: 0;
+}
+
+h1 {
+  font-size: 88px;
+}
+
+h2 {
+  font-size: 44px;
+  margin-block-start: -31px;
+  margin-inline-start: 122px;
+  color: #c9894b;
+  /* matched foam */
+}
+
+h2::after {
+  display: block;
+  content: "Good design is like a good cup of coffee: the product of a painstaking process and attention to detail at every step.";
+  font-size: 22px;
+  margin-top: 4em;
+  width: 20em;
+  color: #e9bea4;
+  text-align: right;
+  opacity: 1;
+  transition-delay: 4s;
+  transition: opacity 3s ease-in-out;
+}
+
+@starting-style {
+  h2::after {
+    opacity: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+p,
+ul,
+ol {
+  line-height: 1.8;
+  width: 44em;
+  margin-inline: auto;
+  font-size: 22px;
+}
+
+.iacs {
+  letter-spacing: 3px;
+}
+
+abbr {
+  text-decoration: none;
+  text-transform: lowercase;
+}
+
+h3,
+h4 {
+  font-family: "Send Flowers", cursive;
+  font-size: 48px;
+  margin-block-end: 0;
+
+  text-align: center;
+}
+
+h4 {
+  color: #e9bea4;
+  font-size: 32px;
+}
+
+p:first-of-type {
+  margin-block-start: 0;
+}
+
+.explanation::after {
+  display: grid;
+  background-image: url("portafilter.png");
+  content: "The right grind is everything.";
+  height: 300px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  vertical-align: bottom;
+  place-content: end center;
+  background-position: center;
+  float: right;
+  font-size: 22px;
+  color: #e9bea4;
+  font-family: "Send Flowers", cursive;
+}
+
+/* Menu */
+/* Hide menu by default */
+aside .wrapper {
+  display: none;
+}
+
+/* Show trigger in top left corner */
+aside::before {
+  content: "Menu";
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  border: 2px solid #7d4c2e;
+  padding: 8px 32px;
+  z-index: 3;
+}
+
+/* Show menu on hover */
+aside:hover .wrapper {
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  width: 70%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: #000d;
+}
+
+.design-archives {
+  order: 1;
+}
+
+aside h3 {
+  margin-top: 0;
+}
+
+.design-archives h3 {
+  display: none;
+}
+
+.design-archives nav ul {
+  display: flex;
+  width: 80%;
+  margin-top: 1em;
+  list-style: none;
+  justify-content: space-between;
+}
+
+.design-selection {
+  order: 2;
+}
+
+.next a {
+  position: relative;
+}
+
+.next a {
+  color: transparent;
+  font-size: 16px;
+  padding-top: 2em;
+}
+
+.next:hover a {
+  color: white;
+}
+
+.next a::after {
+  /* arrow */
+  content: "→";
+  color: white;
+  position: absolute;
+  top: 0;
+  left: 50%;
+}
+
+.next a {
+  color: transparent;
+  font-size: 16px;
+  padding-top: 2em;
+}
+
+.next:hover a {
+  color: white;
+}
+
+.next a::after {
+  /* arrow */
+  content: "→";
+  color: white;
+  position: absolute;
+  top: 0;
+  left: 50%;
+}
+
+.viewall a {
+  position: relative;
+  color: transparent;
+  font-size: 16px;
+  padding-top: 2em;
+}
+
+.viewall:hover a {
+  color: white;
+}
+
+.viewall a::after {
+  content: "+";
+  color: white;
+  position: absolute;
+  top: 0;
+  left: 50%;
+}
+
+.next a,
+.viewall a {
+  text-decoration: none;
+}
+
+.design-selection h3 {
+  margin-top: -1em;
+}
+
+.zen-resources {
+  order: 3;
+}
+
+
+.design-selection ul {
+  width: 80%;
+  margin-left: auto;
+}
+
+/* Now we'll do the same for our sub items... */
+.design-selection li {
+  color: transparent;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  margin-left: -3em;
+}
+
+.design-selection li a {
+  color: white;
+}
+
+.design-selection li a:first-child {
+  order: 1;
+}
+
+.design-selection li a:nth-child(2) {
+  order: 3;
+}
+
+.design-selection li::after {
+  content: " ";
+  flex-grow: 1;
+  order: 2;
+  border-bottom: 3px dotted white;
+  margin-left: 1em;
+  margin-right: 1em;
+  height: 16px;
+
+
+  /* insert this between the two items */
+}
+
+.zen-resources ul {
+  list-style: none;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  margin-block: 0;
+  padding: 0;
+}
+
+.zen-resources a {
+  text-decoration: none;
+  display: block;
+  padding: 8px 16px;
+}
+
+.zen-resources a:hover {
+  background-color: rgba(117, 48, 3, 0.467);
+}
+
+aside a:hover {
+  background-color: rgba(117, 48, 3, 0.467);
+}
