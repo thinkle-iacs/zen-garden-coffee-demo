@@ -139,23 +139,107 @@ p:last-child::after {
 
 /* Registered properties interpolate as lengths/angles, and are inherited by
    all four layers. One set of launch coordinates prevents the grip drifting. */
-@property --throw-x { syntax: '<length>'; inherits: true; initial-value: 0px; }
-@property --throw-y { syntax: '<length>'; inherits: true; initial-value: 0px; }
-@property --throw-angle { syntax: '<angle>'; inherits: true; initial-value: -32deg; }
-@property --hand-exit { syntax: '<length>'; inherits: true; initial-value: 0px; }
-@property --thumb-open { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
-@property --flight-x { syntax: '<length>'; inherits: true; initial-value: 0px; }
-@property --flight-y { syntax: '<length>'; inherits: true; initial-value: 0px; }
-@property --flight-angle { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
-@property --approach { syntax: '<number>'; inherits: true; initial-value: 0; }
-@property --gust { syntax: '<number>'; inherits: true; initial-value: 0; }
-@property --park { syntax: '<number>'; inherits: true; initial-value: 0; }
-@property --skid { syntax: '<number>'; inherits: true; initial-value: 0; }
-@property --land { syntax: '<number>'; inherits: true; initial-value: 0; }
-@property --gust-bank { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
-@property --gust-wing { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
-@property --rotor-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-@property --wing-open { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+@property --throw-x {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --throw-y {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --throw-angle {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: -32deg;
+}
+
+@property --hand-exit {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --thumb-open {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+@property --flight-x {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --flight-y {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --flight-angle {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+@property --approach {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --gust {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --park {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --skid {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --land {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --gust-bank {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+@property --gust-wing {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+@property --rotor-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --wing-open {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
 
 body {
   --hand-size: clamp(280px, 48vh, 520px);
@@ -163,33 +247,27 @@ body {
   --launch-left: calc(var(--hand-size) * -.62);
   --launch-top: clamp(180px, 42vh, 420px);
   --throw-distance: max(0px, min(180px, calc(var(--hand-size) * .42),
-    calc(83vw - var(--launch-left) - var(--hand-size) * 1.6 - 30px)));
+        calc(83vw - var(--launch-left) - var(--hand-size) * 1.6 - 30px)));
   --fan-size: clamp(110px, 35vh, 340px);
   /* Codex, 2026-11-30 — requested manual control for the fan encounter.
      Larger = lift later, farther past the fan; smaller = lift earlier. */
-  --fan-lift-offset: 150px;
+  --fan-lift-offset: 350px;
   --flower-size: min(760px, 92vw);
-  --approach-y: max(0px, calc(100dvh - var(--launch-top) -
-    var(--hand-size) * .075 - var(--fan-size) * .714 - var(--hand-size) * .26 - 20px));
-  --gust-height: max(0px, min(48vh, calc(var(--launch-top) +
-    var(--approach-y) - var(--hand-size) * .25 - 110px)));
+  --approach-y: max(0px, calc(100dvh - var(--launch-top) - var(--hand-size) * .075 - var(--fan-size) * .714 - var(--hand-size) * .26 - 20px));
+  --gust-height: max(0px, min(48vh, calc(var(--launch-top) + var(--approach-y) - var(--hand-size) * .25 - 110px)));
   /* Plane's visible lower edge sits 16px above the viewport bottom at rest. */
   --rest-top: calc(100dvh - 16px - var(--hand-size) * .26 * .884);
   --glide-distance: 14000px;
   --landing-y: calc(100dvh + 8px - var(--launch-top) - var(--hand-size) * .174);
-  --flight-y: min(var(--landing-y), calc((var(--approach-y) * var(--approach) -
-    var(--gust-height) * var(--gust)) * (1 - var(--land)) +
-    var(--landing-y) * var(--land)));
+  --flight-y: min(var(--landing-y), calc((var(--approach-y) * var(--approach) - var(--gust-height) * var(--gust)) * (1 - var(--land)) + var(--landing-y) * var(--land)));
   --plane-position: fixed;
   --park-position: fixed;
   --park-amount: 0;
   --book-gap: 32px;
   --skid-distance: clamp(70px, 12vw, 160px);
   --cruise-x: 12vw;
-  --cruise-left: calc(var(--launch-left) + var(--hand-size) * .76 +
-    var(--throw-distance) + var(--cruise-x));
-  --skid-start: calc(100vw - var(--cruise-left) - var(--hand-size) * .78 -
-    var(--book-gap) - var(--skid-distance));
+  --cruise-left: calc(var(--launch-left) + var(--hand-size) * .76 + var(--throw-distance) + var(--cruise-x));
+  --skid-start: calc(100vw - var(--cruise-left) - var(--hand-size) * .78 - var(--book-gap) - var(--skid-distance));
   timeline-scope: --fan-scene, --desk-end;
 }
 
@@ -215,8 +293,7 @@ header::before {
   aspect-ratio: 2 / 1;
   /* Pinch point in original hand coordinates. */
   transform-origin: 89% 20%;
-  transform: translate(calc(var(--throw-x) + var(--hand-exit)), var(--throw-y))
-    rotate(var(--throw-angle));
+  transform: translate(calc(var(--throw-x) + var(--hand-exit)), var(--throw-y)) rotate(var(--throw-angle));
 }
 
 h1::before {
@@ -229,16 +306,12 @@ header::before {
   background-image: url('launch-hand.png');
   /* Trace just the foreground thumb; transparency preserves its outer edge. */
   clip-path: polygon(61% 57%, 65% 42%, 70% 31%, 74% 26%, 80% 22%,
-    86% 19%, 90% 17%, 93% 19%, 95% 23%, 94% 27%, 91% 31%,
-    86% 35%, 80% 40%, 75% 45%, 71% 50%, 66% 55%);
+      86% 19%, 90% 17%, 93% 19%, 95% 23%, 94% 27%, 91% 31%,
+      86% 35%, 80% 40%, 75% 45%, 71% 50%, 66% 55%);
   /* Feather the cut at the thumb base into the reconstructed palm. */
   mask-image: linear-gradient(50deg, transparent 52%, #000 70%);
   /* Articulate around the thumb's base, after the shared launch rotation. */
-  transform: translate(calc(var(--throw-x) + var(--hand-exit)), var(--throw-y))
-    rotate(var(--throw-angle))
-    translate(calc(var(--hand-size) * -.22), calc(var(--hand-size) * .13))
-    rotate(var(--thumb-open))
-    translate(calc(var(--hand-size) * .22), calc(var(--hand-size) * -.13));
+  transform: translate(calc(var(--throw-x) + var(--hand-exit)), var(--throw-y)) rotate(var(--throw-angle)) translate(calc(var(--hand-size) * -.22), calc(var(--hand-size) * .13)) rotate(var(--thumb-open)) translate(calc(var(--hand-size) * .22), calc(var(--hand-size) * -.13));
 }
 
 /* One original plane, split into two complementary image masks. Both move
@@ -250,27 +323,23 @@ header::before {
   /* The Books anchor is earlier in the DOM than these Resources hooks.
      At touchdown, switch to a page-relative quadratic skid; at rest, anchor()
      keeps the plane beside the books while the viewport scrolls past it. */
-  left: calc((var(--launch-left) + var(--hand-size) * .76) * (1 - var(--park)) +
-    (anchor(--book-stop left, 100vw) - var(--hand-size) * .78 - var(--book-gap) -
-      var(--skid-distance) * (1 - var(--skid)) * (1 - var(--skid))) * var(--park));
+  left: calc((var(--launch-left) + var(--hand-size) * .76) * (1 - var(--park)) + (anchor(--book-stop left, 100vw) - var(--hand-size) * .78 - var(--book-gap) - var(--skid-distance) * (1 - var(--skid)) * (1 - var(--skid))) * var(--park));
   /* Pin the landed sprite directly to the desk; do not carry the flight's
      inherited vertical transform into its absolute-positioned resting pose. */
-  top: calc((var(--launch-top) - var(--hand-size) * .055) * (1 - var(--park)) +
-    var(--rest-top) * var(--park));
+  top: calc((var(--launch-top) - var(--hand-size) * .055) * (1 - var(--park)) + var(--rest-top) * var(--park));
   width: calc(var(--hand-size) * .78);
   aspect-ratio: 3 / 1;
   background-image: url('plane.png');
   transform-origin: 16.6667% 59.6154%;
   transform: translate(calc((var(--throw-x) + var(--flight-x)) * (1 - var(--park))),
-      calc((var(--throw-y) + var(--flight-y)) * (1 - var(--park))))
-    rotate(calc(var(--throw-angle) + var(--flight-angle) + var(--gust-bank) * (1 - var(--land))));
+      calc((var(--throw-y) + var(--flight-y)) * (1 - var(--park)))) rotate(calc(var(--throw-angle) + var(--flight-angle) + var(--gust-bank) * (1 - var(--land))));
 }
 
 #zen-resources::before {
   z-index: 11;
   /* Far wing plus keel; near wing's polygon is supplied by ::after. */
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 88%,
-    7.2% 88%, 94.5% 57%, 14.8% 54.5%, 7.2% 88%, 0 88%);
+      7.2% 88%, 94.5% 57%, 14.8% 54.5%, 7.2% 88%, 0 88%);
 }
 
 #zen-resources::after {
@@ -278,9 +347,7 @@ header::before {
   clip-path: polygon(7.1% 88.5%, 14.7% 54.3%, 94.8% 56.8%);
   /* A small perspective flex at release, not a flapping bird wing. */
   transform: translate(calc((var(--throw-x) + var(--flight-x)) * (1 - var(--park))),
-      calc((var(--throw-y) + var(--flight-y)) * (1 - var(--park))))
-    rotate(calc(var(--throw-angle) + var(--flight-angle) + var(--gust-bank) * (1 - var(--land))))
-    perspective(900px) rotateX(calc(var(--wing-open) + var(--gust-wing)));
+      calc((var(--throw-y) + var(--flight-y)) * (1 - var(--park)))) rotate(calc(var(--throw-angle) + var(--flight-angle) + var(--gust-bank) * (1 - var(--land)))) perspective(900px) rotateX(calc(var(--wing-open) + var(--gust-wing)));
 }
 
 /* Scene roots stay attached to the actual section headings. Moving text or
@@ -329,11 +396,15 @@ header::before {
   transform: rotate(-35deg) scaleX(.28) rotate(var(--rotor-angle));
 }
 
-#zen-explanation h3 { view-timeline: --fan-scene x; }
+#zen-explanation h3 {
+  view-timeline: --fan-scene x;
+}
 
 /* Tiny literal jokes tied to the existing words, in the same pencil palette. */
 #zen-preamble p:nth-of-type(2),
-#zen-participation h3 { position: relative; }
+#zen-participation h3 {
+  position: relative;
+}
 
 #zen-preamble p:nth-of-type(2)::before {
   content: '';
@@ -362,7 +433,9 @@ header::before {
 #zen-summary,
 #zen-requirements h4,
 #design-archives h3,
-#zen-resources h3 { position: relative; }
+#zen-resources h3 {
+  position: relative;
+}
 
 #design-archives h3 {
   anchor-name: --book-stop;
@@ -408,7 +481,10 @@ header::before {
 
 /* Older browsers retain a viewport landing if anchor positioning is absent. */
 @supports (left: anchor(--book-stop left)) {
-  body { --park-position: absolute; --park-amount: 1; }
+  body {
+    --park-position: absolute;
+    --park-amount: 1;
+  }
 }
 
 /* Only attach animations when the browser can drive them from scroll. */
@@ -429,72 +505,211 @@ header::before {
     }
 
     @keyframes launch {
-      0% { --throw-x: 0px; --throw-y: 0px; --throw-angle: -32deg; }
-      28% { --throw-x: clamp(-42px, -5vw, -12px); --throw-y: 20px; --throw-angle: -44deg; }
-      100% { --throw-x: var(--throw-distance); --throw-y: -24px; --throw-angle: -8deg; }
+      0% {
+        --throw-x: 0px;
+        --throw-y: 0px;
+        --throw-angle: -32deg;
+      }
+
+      28% {
+        --throw-x: clamp(-42px, -5vw, -12px);
+        --throw-y: 20px;
+        --throw-angle: -44deg;
+      }
+
+      100% {
+        --throw-x: var(--throw-distance);
+        --throw-y: -24px;
+        --throw-angle: -8deg;
+      }
     }
-    @keyframes open-grip { to { --thumb-open: 22deg; } }
-    @keyframes leave-hand { to { --hand-exit: -1100px; } }
+
+    @keyframes open-grip {
+      to {
+        --thumb-open: 22deg;
+      }
+    }
+
+    @keyframes leave-hand {
+      to {
+        --hand-exit: -1100px;
+      }
+    }
+
     @keyframes flight {
-      0% { --flight-x: 0px; --flight-angle: 0deg; }
-      18% { --flight-x: 12vw; --flight-angle: 10deg; }
-      38% { --flight-x: 5vw; --flight-angle: 8deg; }
-      58% { --flight-x: var(--cruise-x); --flight-angle: 8deg; }
-      78% { --flight-x: var(--cruise-x); --flight-angle: 8deg; }
-      94%, 100% { --flight-x: var(--cruise-x); --flight-angle: 8deg; }
+      0% {
+        --flight-x: 0px;
+        --flight-angle: 0deg;
+      }
+
+      18% {
+        --flight-x: 12vw;
+        --flight-angle: 10deg;
+      }
+
+      38% {
+        --flight-x: 5vw;
+        --flight-angle: 8deg;
+      }
+
+      58% {
+        --flight-x: var(--cruise-x);
+        --flight-angle: 8deg;
+      }
+
+      78% {
+        --flight-x: var(--cruise-x);
+        --flight-angle: 8deg;
+      }
+
+      94%,
+      100% {
+        --flight-x: var(--cruise-x);
+        --flight-angle: 8deg;
+      }
     }
-    @keyframes approach-fan { to { --approach: 1; } }
+
+    @keyframes approach-fan {
+      to {
+        --approach: 1;
+      }
+    }
+
     @keyframes fan-buffet {
-      0% { --gust: 0; --gust-bank: 0deg; --gust-wing: 0deg; }
-      35% { --gust: .7; --gust-bank: -26deg; --gust-wing: -20deg; }
-      60% { --gust: .9; --gust-bank: 10deg; --gust-wing: 12deg; }
-      80% { --gust: 1; --gust-bank: -12deg; --gust-wing: -9deg; }
-      100% { --gust: 1; --gust-bank: 0deg; --gust-wing: 0deg; }
+      0% {
+        --gust: 0;
+        --gust-bank: 0deg;
+        --gust-wing: 0deg;
+      }
+
+      35% {
+        --gust: .7;
+        --gust-bank: -26deg;
+        --gust-wing: -20deg;
+      }
+
+      60% {
+        --gust: .9;
+        --gust-bank: 10deg;
+        --gust-wing: 12deg;
+      }
+
+      80% {
+        --gust: 1;
+        --gust-bank: -12deg;
+        --gust-wing: -9deg;
+      }
+
+      100% {
+        --gust: 1;
+        --gust-bank: 0deg;
+        --gust-wing: 0deg;
+      }
     }
+
     @keyframes landing {
-      0% { --land: 0; }
-      100% { --land: 1; }
+      0% {
+        --land: 0;
+      }
+
+      100% {
+        --land: 1;
+      }
     }
-    @keyframes park-plane { to { --park: var(--park-amount); --plane-position: var(--park-position); } }
-    @keyframes skid { to { --skid: 1; } }
+
+    @keyframes park-plane {
+      to {
+        --park: var(--park-amount);
+        --plane-position: var(--park-position);
+      }
+    }
+
+    @keyframes skid {
+      to {
+        --skid: 1;
+      }
+    }
+
     @keyframes flex-wing {
-      0% { --wing-open: 0deg; }
-      35% { --wing-open: -18deg; }
-      70% { --wing-open: 9deg; }
-      100% { --wing-open: 0deg; }
+      0% {
+        --wing-open: 0deg;
+      }
+
+      35% {
+        --wing-open: -18deg;
+      }
+
+      70% {
+        --wing-open: 9deg;
+      }
+
+      100% {
+        --wing-open: 0deg;
+      }
     }
 
     #zen-preamble h3::before {
       animation: meadow-breeze linear both;
       animation-timeline: view(x);
     }
+
     @keyframes meadow-breeze {
-      0%, 100% { rotate: -2deg; }
-      40% { rotate: 2deg; }
-      65% { rotate: -1deg; }
+
+      0%,
+      100% {
+        rotate: -2deg;
+      }
+
+      40% {
+        rotate: 2deg;
+      }
+
+      65% {
+        rotate: -1deg;
+      }
     }
 
     #zen-explanation h3::after {
       animation: rotor-turn linear both;
       animation-timeline: view(x);
     }
-    @keyframes rotor-turn { to { --rotor-angle: 2160deg; } }
+
+    @keyframes rotor-turn {
+      to {
+        --rotor-angle: 2160deg;
+      }
+    }
 
     #zen-preamble p:nth-of-type(2)::before {
       animation: clear-mind linear both;
       animation-timeline: view(x);
     }
+
     @keyframes clear-mind {
-      from { translate: -25px 0; rotate: -4deg; }
-      to { translate: 45px 0; rotate: 3deg; }
+      from {
+        translate: -25px 0;
+        rotate: -4deg;
+      }
+
+      to {
+        translate: 45px 0;
+        rotate: 3deg;
+      }
     }
+
     #zen-participation h3::before {
       animation: measure-up linear both;
       animation-timeline: view(x);
     }
+
     @keyframes measure-up {
-      from { rotate: -3deg; }
-      to { rotate: 3deg; }
+      from {
+        rotate: -3deg;
+      }
+
+      to {
+        rotate: 3deg;
+      }
     }
   }
 }
@@ -508,8 +723,15 @@ h1::after {
 }
 
 /* The original one-line text track remains intact. Links always sit above art. */
-a { position: relative; z-index: 20; }
-a:focus-visible { outline: 3px solid #9b5434; outline-offset: 5px; }
+a {
+  position: relative;
+  z-index: 20;
+}
+
+a:focus-visible {
+  outline: 3px solid #9b5434;
+  outline-offset: 5px;
+}
 
 /* Compact windows: shrink the assembly together, never move it by negative vh.
    Reduced motion / unsupported timelines retain a static launch illustration. */
@@ -518,6 +740,13 @@ a:focus-visible { outline: 3px solid #9b5434; outline-offset: 5px; }
     --hand-size: clamp(180px, 35vw, 240px);
     --launch-top: clamp(130px, 38vh, 300px);
   }
-  h1, h2, h3, h4 { margin-left: 1em; }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin-left: 1em;
+  }
 }
+
 /* AI-generated code ends here */
