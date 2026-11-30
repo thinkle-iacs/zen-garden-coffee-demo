@@ -3,6 +3,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const files = ["style.css", "style2.css", "style3.css"];
   const sheet = document.querySelector("#thestyle");
   const source = document.querySelector("#csslink");
+  const initialFile = sheet.getAttribute("href").replace(/^\.\//, "");
+  const defaultFile = files.includes(initialFile) ? initialFile : "style.css";
   function apply(filename) {
     if (!files.includes(filename)) return;
     sheet.setAttribute("href", filename);
@@ -14,7 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   function fromHash() {
     const filename = location.hash.slice(1);
-    apply(files.includes(filename) ? filename : "style.css");
+    apply(files.includes(filename) ? filename : defaultFile);
   }
   document.querySelector('[href="#next"]').addEventListener("click", event => {
     event.preventDefault();
